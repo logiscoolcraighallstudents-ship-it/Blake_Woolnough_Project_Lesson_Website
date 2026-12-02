@@ -172,7 +172,7 @@
                     </h1>
 
                     <p class="mx-auto max-w-xl text-base leading-relaxed text-slate-300 sm:text-lg lg:mx-0">
-                        Protect your <span class="font-bold text-zombie">Zombie</span> from waves of cosmic monsters using your <span class="font-bold text-pumpkin">Pumpkin Shield</span>! Dodge Lava Golems, block Fire Monsters, and grab rare <span class="font-bold text-emerald-400">Health Packs</span> before the monsters poison them!
+                        Protect your growing <span class="font-bold text-zombie">Zombie</span> from monsters spawned by the <span class="font-bold text-cyan-300">Cute Monster</span> using your <span class="font-bold text-pumpkin">Pumpkin Shield</span>! Block Lava Golems (-15) &amp; Fire Monsters (-30), grab <span class="font-bold text-emerald-400">Health Packs</span> (+25) before monsters touch them (-5), and don't touch the Zombie or he'll teleport!
                     </p>
 
                     <!-- Primary & Secondary Action Buttons -->
@@ -251,23 +251,23 @@
                                 </div>
 
                                 <!-- Anti-Cheat Warning Banner inside Canvas -->
-                                <div id="anticheat-banner" class="hidden absolute top-3 right-3 max-w-[230px] rounded-xl border-2 border-lava bg-red-950/95 px-3 py-2 text-center shadow-lava animate-bounce">
+                                <div id="anticheat-banner" class="hidden absolute top-3 right-3 max-w-[235px] rounded-xl border-2 border-lava bg-red-950/95 px-3 py-2 text-center shadow-lava animate-bounce">
                                     <div class="text-[11px] font-extrabold text-amber-300 uppercase tracking-wider">
-                                        <i class="fa-solid fa-triangle-exclamation text-lava mr-1"></i> ANTI-CHEAT!
+                                        <i class="fa-solid fa-triangle-exclamation text-lava mr-1"></i> ANTI-CHEAT TELEPORT!
                                     </div>
-                                    <div class="text-[11px] font-semibold text-white">Don't block the zombie off! -10 HP!</div>
+                                    <div class="text-[11px] font-semibold text-white">You touched the Zombie! He teleported!</div>
                                 </div>
 
-                                <!-- Start / Game Over Overlay -->
+                                <!-- Start Overlay -->
                                 <div id="sim-overlay" class="absolute inset-0 flex flex-col items-center justify-center bg-cosmic-950/85 p-5 text-center backdrop-blur-sm">
-                                    <div class="mb-2 text-3xl">🎃 🛡️ 🧟</div>
-                                    <h3 id="sim-overlay-title" class="font-display text-2xl font-bold text-white">Monster Attack — Live Preview</h3>
-                                    <p id="sim-overlay-desc" class="mt-1 max-w-sm text-xs sm:text-sm text-slate-300">
-                                        Steer the <strong class="text-pumpkin">Pumpkin</strong> with <strong class="text-amber-300">Arrow Keys</strong> to block Lava Golems (-15) &amp; Fire Monsters (-30), collect <strong class="text-zombie">Green Health Packs (+25)</strong> before monsters poison them (-5), and don't block the Zombie off!
+                                    <div class="mb-2 text-3xl">🎃 👾 🧟</div>
+                                    <h3 id="sim-overlay-title" class="font-display text-2xl font-bold text-white">Monster Attack — Scoolcode Engine</h3>
+                                    <p id="sim-overlay-desc" class="mt-1 max-w-md text-xs sm:text-sm text-slate-300">
+                                        Steer the <strong class="text-pumpkin">Pumpkin</strong> with <strong class="text-amber-300">Arrow Keys</strong>! Monsters &amp; <strong class="text-zombie">Health Packs (+25)</strong> spawn from the teleporting <strong class="text-cyan-300">Cute Monster</strong>. Watch out: your Zombie grows every second, monsters touching Health Packs deal <strong class="text-purple-300">-5 HP</strong>, and touching the Zombie teleports him!
                                     </p>
                                     <button onclick="startMiniGame()" class="mt-4 inline-flex items-center gap-2 rounded-xl bg-pumpkin px-6 py-2.5 font-display text-base font-bold text-cosmic-950 shadow-pumpkin hover:scale-105 transition-transform">
                                         <i class="fa-solid fa-play"></i>
-                                        <span id="sim-start-text">Play Mini-Game</span>
+                                        <span id="sim-start-text">Play Scoolcode Preview</span>
                                     </button>
                                 </div>
                             </div>
@@ -383,7 +383,7 @@
                         </div>
                         <h3 class="font-display text-xl sm:text-2xl font-bold text-white">Don't Block the Zombie Off!</h3>
                         <p class="text-sm text-red-100 leading-relaxed">
-                            Trying to cheat by parking the Pumpkin directly on top of your Zombie? <strong>You will be punished!</strong> Keep moving and defend actively!
+                            Trying to cheat by touching or blocking the Zombie with your Pumpkin? <strong>He immediately teleports to a random spot on the screen!</strong>
                         </p>
                     </div>
                 </div>
@@ -395,11 +395,11 @@
                 <div class="cosmic-panel rounded-3xl p-6 transition-transform hover:-translate-y-1 border-pumpkin/30">
                     <div class="mb-4 flex items-center justify-between">
                         <div class="flex h-14 w-14 items-center justify-center rounded-2xl bg-pumpkin/20 border border-pumpkin text-3xl">🎃</div>
-                        <span class="rounded-full bg-pumpkin/20 px-3 py-1 font-mono text-xs font-extrabold text-pumpkin">YOUR SHIELD</span>
+                        <span class="rounded-full bg-pumpkin/20 px-3 py-1 font-mono text-xs font-extrabold text-pumpkin">LIGHT-UP SHIELD</span>
                     </div>
-                    <h3 class="font-display text-xl font-bold text-white">The Pumpkin</h3>
+                    <h3 class="font-display text-xl font-bold text-white">Halloween Pumpkin Head</h3>
                     <p class="mt-2 text-sm text-slate-300">
-                        Controlled with the <strong>Arrow Keys</strong>. Intercept monsters in mid-air to protect your Zombie and grab Health Packs!
+                        Controlled with the <strong>Arrow Keys</strong>. Switches from <em>Pumpkin_Empty</em> to glowing yellow <em>Pumkin_Lit</em> and grows bigger whenever you smash a monster!
                     </p>
                 </div>
 
@@ -407,15 +407,27 @@
                 <div class="cosmic-panel rounded-3xl p-6 transition-transform hover:-translate-y-1 border-zombie/30">
                     <div class="mb-4 flex items-center justify-between">
                         <div class="flex h-14 w-14 items-center justify-center rounded-2xl bg-zombie/20 border border-zombie text-3xl">🧟</div>
-                        <span class="rounded-full bg-zombie/20 px-3 py-1 font-mono text-xs font-extrabold text-zombie">PROTECT ME</span>
+                        <span class="rounded-full bg-zombie/20 px-3 py-1 font-mono text-xs font-extrabold text-zombie">GROWS +1 / SEC</span>
                     </div>
                     <h3 class="font-display text-xl font-bold text-white">Your Zombie</h3>
                     <p class="mt-2 text-sm text-slate-300">
-                        Your friendly cosmic zombie! Keep his Health above zero as the monster counter climbs higher and higher.
+                        Starts tiny on the left and <strong>grows bigger every second</strong>—making him harder to defend! Teleports randomly if your Pumpkin touches him.
                     </p>
                 </div>
 
-                <!-- 3. Lava Golem -->
+                <!-- 3. Cute Monster Spawner -->
+                <div class="cosmic-panel rounded-3xl p-6 transition-transform hover:-translate-y-1 border-cyan-400/30">
+                    <div class="mb-4 flex items-center justify-between">
+                        <div class="flex h-14 w-14 items-center justify-center rounded-2xl bg-cyan-500/20 border border-cyan-400 text-3xl">👾</div>
+                        <span class="rounded-full bg-cyan-500/20 px-3 py-1 font-mono text-xs font-extrabold text-cyan-300">SPAWNER</span>
+                    </div>
+                    <h3 class="font-display text-xl font-bold text-white">Cute Monster</h3>
+                    <p class="mt-2 text-sm text-slate-300">
+                        This 3-eyed cosmic creature teleports every 0–2 seconds and spawns <strong>Lava Golems</strong>, <strong>Firemonsters</strong>, and <strong>Health Packs</strong> from its location!
+                    </p>
+                </div>
+
+                <!-- 4. Lava Golem -->
                 <div class="cosmic-panel rounded-3xl p-6 transition-transform hover:-translate-y-1 border-orange-500/30">
                     <div class="mb-4 flex items-center justify-between">
                         <div class="flex h-14 w-14 items-center justify-center rounded-2xl bg-orange-500/20 border border-orange-500 text-3xl">🪨🔥</div>
@@ -423,47 +435,33 @@
                     </div>
                     <h3 class="font-display text-xl font-bold text-white">Lava Golem</h3>
                     <p class="mt-2 text-sm text-slate-300">
-                        Heavy molten rock monster that marches toward your Zombie. Deals <strong class="text-orange-400">15 Damage</strong> if it gets past your pumpkin!
+                        Spawns every 1–10s and glides toward your Zombie's coordinates. Deals <strong class="text-orange-400">15 Damage</strong> if it gets past your Pumpkin!
                     </p>
                 </div>
 
-                <!-- 4. Fire Monster -->
+                <!-- 5. Firemonster -->
                 <div class="cosmic-panel rounded-3xl p-6 transition-transform hover:-translate-y-1 border-lava/40">
                     <div class="mb-4 flex items-center justify-between">
-                        <div class="flex h-14 w-14 items-center justify-center rounded-2xl bg-lava/20 border border-lava text-3xl">👹🔥</div>
+                        <div class="flex h-14 w-14 items-center justify-center rounded-2xl bg-lava/20 border border-lava text-3xl">🔱🔥</div>
                         <span class="rounded-full bg-lava/20 px-3 py-1 font-mono text-xs font-extrabold text-lava">-30 DAMAGE</span>
                     </div>
-                    <h3 class="font-display text-xl font-bold text-white">Fire Monster</h3>
+                    <h3 class="font-display text-xl font-bold text-white">Firemonster</h3>
                     <p class="mt-2 text-sm text-slate-300">
-                        High-danger blazing enemy! Deals a massive <strong class="text-lava">30 Damage</strong>—make blocking this monster your #1 priority!
+                        Trident-wielding blazing monster! Spawns every 5–20s and deals a huge <strong class="text-lava">30 Damage</strong>—block it with your Pumpkin immediately!
                     </p>
                 </div>
 
-                <!-- 5. Health Pack -->
+                <!-- 6. Health Pack -->
                 <div class="cosmic-panel rounded-3xl p-6 transition-transform hover:-translate-y-1 border-emerald-400/30">
                     <div class="mb-4 flex items-center justify-between">
                         <div class="flex h-14 w-14 items-center justify-center rounded-2xl bg-zombie/20 border border-zombie text-zombie text-2xl font-black">
                             <i class="fa-solid fa-plus"></i>
                         </div>
-                        <span class="rounded-full bg-zombie/20 px-3 py-1 font-mono text-xs font-extrabold text-zombie">+25 HEALTH</span>
+                        <span class="rounded-full bg-zombie/20 px-3 py-1 font-mono text-xs font-extrabold text-zombie">+25 / -5 HP</span>
                     </div>
                     <h3 class="font-display text-xl font-bold text-white">Rare Health Pack</h3>
                     <p class="mt-2 text-sm text-slate-300">
-                        Quite rare, so grab it fast! Restores <strong class="text-zombie">+25 Health</strong> to help you survive longer runs.
-                    </p>
-                </div>
-
-                <!-- 6. Poisoned Health Pack -->
-                <div class="cosmic-panel rounded-3xl p-6 transition-transform hover:-translate-y-1 border-purple-500/30">
-                    <div class="mb-4 flex items-center justify-between">
-                        <div class="flex h-14 w-14 items-center justify-center rounded-2xl bg-purple-500/20 border border-purple-400 text-purple-300 text-2xl">
-                            <i class="fa-solid fa-skull-crossbones"></i>
-                        </div>
-                        <span class="rounded-full bg-purple-500/20 px-3 py-1 font-mono text-xs font-extrabold text-purple-300">-5 HEALTH</span>
-                    </div>
-                    <h3 class="font-display text-xl font-bold text-white">Poisoned Pack</h3>
-                    <p class="mt-2 text-sm text-slate-300">
-                        Monsters can contaminate Health Packs! Touching a poisoned pack makes you <strong class="text-purple-300">lose 5 Health</strong>.
+                        Touch it with your Pumpkin for <strong class="text-zombie">+25 Health</strong>—but if a Firemonster or Lava Golem touches it first, you <strong class="text-purple-300">lose 5 Health</strong>!
                     </p>
                 </div>
             </div>
@@ -609,47 +607,101 @@
         })();
 
         /* =========================================================
-           2. PLAYABLE MINI-GAME OF "MONSTER ATTACK"
-           - Custom vector sprites matching Blake's Scoolcode visuals
-           - Pumpkin (Arrow Keys) protects Zombie on the left
-           - Lava Golem (-15 HP) & Fire Monster (-30 HP)
-           - Rare Health Pack (+25 HP) & Monster Poisoning (-5 HP)
-           - Anti-Cheat camping penalty if Pumpkin blocks Zombie!
+           2. FAITHFUL SCOOLCODE PYTHON ENGINE FOR "MONSTER ATTACK"
+           - Stage: Dark_Space -> Try_Again_Dragon on "End" broadcast
+           - Zombie: starts left (-300, 0), grows size += 1 every 1s,
+             teleports random if touched by Halloween_Pumpkin_Head!
+           - Cute_Monster: teleports random every 0..2s, spawns clones!
+           - Halloween_Pumpkin_Head: Arrow keys (speed 5), Pumpkin_Empty
+             -> Pumkin_Lit & bigger size for 0.5s when hitting monsters
+           - Firemonster: spawns every 5..20s at Cute_Monster, glides to
+             (ZombieX, ZombieY) in 1..3s, -30 HP on Zombie
+           - Lava_Golem: spawns every 1..10s at Cute_Monster, glides to
+             (ZombieX, ZombieY) in 1..3s, -15 HP on Zombie
+           - Health_Pack: spawns at Cute_Monster, +25 HP on Pumpkin,
+             -5 HP if touched by Firemonster or Lava_Golem!
            ========================================================= */
         const simCanvas = document.getElementById('miniGameCanvas');
         const simCtx = simCanvas.getContext('2d');
 
         let simRunning = false;
+        let simGameOver = false;
         let simAudioEnabled = true;
         let synth = null;
 
-        let health = 100;
-        let monstersBlocked = 0;
-        let startTime = 0;
-        let elapsedSeconds = 0;
-        let campTimer = 0;
-        let anticheatCooldown = 0;
+        // Stage Variables
+        let Monsters = 0;
+        let Health = 100;
+        let TimeSeconds = 0;
+        let ZombieX = 65;
+        let ZombieY = 175;
+        let gameOverMessage = '';
+
+        // Timers (in 60fps frames)
+        let frameCount = 0;
+        let secondAccumulator = 0;
+        let cuteMonsterTimer = 0;
+        let nextCuteTeleportFrames = 60;
+        let fireSpawnTimer = 0;
+        let nextFireSpawnFrames = 240; // ~4s initial, then 5..20s
+        let golemSpawnTimer = 0;
+        let nextGolemSpawnFrames = 90; // ~1.5s initial, then 1..10s
+        let healthSpawnTimer = 0;
+        let nextHealthSpawnFrames = 480; // ~8s initial, then 10..30s
+        let anticheatBannerTimer = 0;
 
         const keys = { ArrowUp: false, ArrowDown: false, ArrowLeft: false, ArrowRight: false };
 
-        const zombie = { x: 48, y: 165, radius: 24 };
-        const pumpkin = { x: 160, y: 165, radius: 26, speed: 5.4 };
-        let enemies = [];
-        let packs = [];
+        // Actors
+        const zombie = {
+            x: 65,
+            y: 175,
+            size: 1, // Starts at 1 and increments += 1 every second just like Blake's Python code
+            baseRadius: 16
+        };
+
+        const cuteMonster = {
+            x: 420,
+            y: 140,
+            radius: 26,
+            facingLeft: true
+        };
+
+        const pumpkin = {
+            x: 200,
+            y: 175,
+            size: 15,
+            litTimer: 0, // > 0 means Pumkin_Lit costume & size = 20
+            facingLeft: false,
+            speed: 5
+        };
+
+        let firemonsters = [];
+        let lavaGolems = [];
+        let healthPacks = [];
         let floatingTexts = [];
-        let spawnTimer = 0;
-        let packTimer = 0;
+
+        function randRangeInt(min, maxInclusive) {
+            return Math.floor(Math.random() * (maxInclusive - min + 1)) + min;
+        }
+
+        function randomStagePosition(margin = 36) {
+            return {
+                x: margin + Math.random() * Math.max(40, simCanvas.width - margin * 2),
+                y: margin + Math.random() * Math.max(40, simCanvas.height - margin * 2)
+            };
+        }
 
         function playTone(freq, duration = 0.12, type = 'triangle') {
             if (!simAudioEnabled) return;
             try {
                 if (!synth) {
-                    synth = new Tone.Synth().toDestination();
+                    synth = new Tone.Synth({ oscillator: { type } }).toDestination();
                     synth.volume.value = -10;
                 }
                 if (Tone.context.state !== 'running') Tone.start();
                 synth.triggerAttackRelease(freq, duration);
-            } catch (e) { /* Ignore audio block before user gesture */ }
+            } catch (e) { /* Ignore before gesture */ }
         }
 
         function toggleSimAudio() {
@@ -663,9 +715,16 @@
             if (!box) return;
             simCanvas.width = box.clientWidth;
             simCanvas.height = box.clientHeight;
-            zombie.y = simCanvas.height / 2;
-            if (!simRunning) {
+            if (!simRunning && !simGameOver) {
+                zombie.x = Math.max(45, simCanvas.width * 0.1);
+                zombie.y = simCanvas.height * 0.5;
+                cuteMonster.x = simCanvas.width * 0.78;
+                cuteMonster.y = simCanvas.height * 0.65;
+                pumpkin.x = simCanvas.width * 0.34;
+                pumpkin.y = simCanvas.height * 0.52;
                 renderBackdropPreview();
+            } else if (simGameOver) {
+                drawTryAgainDragonScene();
             }
         }
 
@@ -677,10 +736,10 @@
 
         // Keyboard Listeners + Keycap Visual Sync
         const keyMap = {
-            ArrowUp: 'key-up', w: 'key-up', W: 'key-up',
-            ArrowDown: 'key-down', s: 'key-down', S: 'key-down',
-            ArrowLeft: 'key-left', a: 'key-left', A: 'key-left',
-            ArrowRight: 'key-right', d: 'key-right', D: 'key-right'
+            ArrowUp: 'key-up',
+            ArrowDown: 'key-down',
+            ArrowLeft: 'key-left',
+            ArrowRight: 'key-right'
         };
 
         window.addEventListener('keydown', (e) => {
@@ -688,7 +747,7 @@
                 keys[e.key] = true;
                 const el = document.getElementById(keyMap[e.key]);
                 if (el) el.classList.add('active-key');
-                if (simRunning && e.key.startsWith('Arrow')) e.preventDefault();
+                if (simRunning) e.preventDefault();
             }
         });
 
@@ -713,84 +772,149 @@
         });
 
         function addFloatingText(x, y, text, color) {
-            floatingTexts.push({ x, y, text, color, life: 50 });
+            floatingTexts.push({ x, y, text, color, life: 55 });
+        }
+
+        function getZombieRadius() {
+            // Grows smoothly as Zombie's `size` increases every second
+            return Math.min(48, zombie.baseRadius + zombie.size * 0.55);
+        }
+
+        function getPumpkinRadius() {
+            return pumpkin.litTimer > 0 ? 31 : 24;
         }
 
         function startMiniGame() {
             resizeSimCanvas();
-            health = 100;
-            monstersBlocked = 0;
-            startTime = Date.now();
-            elapsedSeconds = 0;
-            campTimer = 0;
-            anticheatCooldown = 0;
-            enemies = [];
-            packs = [];
-            floatingTexts = [];
-            spawnTimer = 0;
-            packTimer = 0;
+            // Reset Stage Variables
+            Monsters = 0;
+            Health = 100;
+            TimeSeconds = 0;
+            frameCount = 0;
+            secondAccumulator = 0;
+            simGameOver = false;
 
-            zombie.x = 48;
-            zombie.y = simCanvas.height / 2;
-            pumpkin.x = 165;
-            pumpkin.y = simCanvas.height / 2;
+            // Reset Zombie (-300, 0 in Scoolcode -> left-center of canvas)
+            zombie.x = Math.max(46, simCanvas.width * 0.09);
+            zombie.y = simCanvas.height * 0.5;
+            zombie.size = 1;
+            ZombieX = zombie.x;
+            ZombieY = zombie.y;
+
+            // Reset Cute_Monster (270, 25 -> upper-right area before random teleports)
+            cuteMonster.x = simCanvas.width * 0.82;
+            cuteMonster.y = simCanvas.height * 0.35;
+            cuteMonsterTimer = 0;
+            nextCuteTeleportFrames = randRangeInt(30, 110);
+
+            // Reset Halloween_Pumpkin_Head
+            pumpkin.x = simCanvas.width * 0.32;
+            pumpkin.y = simCanvas.height * 0.5;
+            pumpkin.size = 15;
+            pumpkin.litTimer = 0;
+            pumpkin.facingLeft = false;
+
+            // Clear Clones & Timers
+            firemonsters = [];
+            lavaGolems = [];
+            healthPacks = [];
+            floatingTexts = [];
+            fireSpawnTimer = 0;
+            nextFireSpawnFrames = randRangeInt(180, 420); // First Firemonster soon, then 5..20s
+            golemSpawnTimer = 0;
+            nextGolemSpawnFrames = randRangeInt(60, 240); // Lava Golem every 1..10s
+            healthSpawnTimer = 0;
+            nextHealthSpawnFrames = randRangeInt(360, 720); // Health Pack spawn
+            anticheatBannerTimer = 0;
 
             document.getElementById('sim-overlay').classList.add('hidden');
             document.getElementById('anticheat-banner').classList.add('hidden');
+            updateHudDOM();
+
             simRunning = true;
-            playTone('C5', 0.15);
+            playTone('C5', 0.14);
             requestAnimationFrame(simLoop);
         }
 
-        function endMiniGame() {
+        function triggerEndBroadcast() {
             simRunning = false;
-            playTone('A2', 0.35, 'sawtooth');
-            document.getElementById('sim-overlay-title').textContent = 'Zombie Defeated!';
-            document.getElementById('sim-overlay-desc').innerHTML =
-                `You survived <strong class="text-cyan-400">${elapsedSeconds} seconds</strong> and blocked <strong class="text-amber-400">${monstersBlocked} monsters</strong>! Ready for another round or the full Scoolcode game?`;
-            document.getElementById('sim-start-text').textContent = 'Play Again';
-            document.getElementById('sim-overlay').classList.remove('hidden');
+            simGameOver = true;
+            // Exact speech string from Blake's Python script:
+            // say(concat(concat(concat(concat("You survived", TimeSeconds), " seconds and "), Monsters - 1), "monsters!"))
+            const defeatedCount = Math.max(0, Monsters - 1);
+            gameOverMessage = `You survived ${TimeSeconds} seconds and ${defeatedCount} monsters!`;
+            playTone('A2', 0.38, 'sawtooth');
+            drawTryAgainDragonScene();
         }
 
-        function spawnEnemy() {
-            const isFireMonster = Math.random() > 0.62;
-            enemies.push({
-                x: simCanvas.width + 28,
-                y: 45 + Math.random() * (simCanvas.height - 90),
-                radius: isFireMonster ? 23 : 21,
-                speed: isFireMonster ? (2.7 + Math.random() * 1.2) : (2.1 + Math.random() * 1.0),
-                type: isFireMonster ? 'fire' : 'golem',
-                damage: isFireMonster ? 30 : 15,
-                wobble: Math.random() * Math.PI * 2
+        function updateHudDOM() {
+            document.getElementById('sim-monsters').textContent = Monsters;
+            document.getElementById('sim-health').textContent = Math.max(0, Health);
+            document.getElementById('sim-time').textContent = TimeSeconds;
+        }
+
+        /* =========================================================
+           CLONE SPAWNERS AT CUTE_MONSTER POSITION
+           ========================================================= */
+        function createFiremonsterClone() {
+            Monsters += 1;
+            const glideSecs = randRangeInt(1, 3);
+            firemonsters.push({
+                x: cuteMonster.x,
+                y: cuteMonster.y,
+                startX: cuteMonster.x,
+                startY: cuteMonster.y,
+                targetX: ZombieX,
+                targetY: ZombieY,
+                glideFrames: glideSecs * 60,
+                glideElapsed: 0,
+                radius: 23,
+                facingLeft: ZombieX < cuteMonster.x,
+                animIndex: 0
             });
         }
 
-        function spawnHealthPack() {
-            // Starts pure (+25 HP), can be poisoned (-5 HP) if a monster touches it or spawns contaminated
-            const alreadyPoisoned = Math.random() > 0.72;
-            packs.push({
-                x: 130 + Math.random() * (simCanvas.width - 180),
-                y: 45 + Math.random() * (simCanvas.height - 90),
-                radius: 17,
-                poisoned: alreadyPoisoned,
-                life: 520
+        function createLavaGolemClone() {
+            Monsters += 1;
+            const glideSecs = randRangeInt(1, 3);
+            lavaGolems.push({
+                x: cuteMonster.x,
+                y: cuteMonster.y,
+                startX: cuteMonster.x,
+                startY: cuteMonster.y,
+                targetX: ZombieX,
+                targetY: ZombieY,
+                glideFrames: glideSecs * 60,
+                glideElapsed: 0,
+                radius: 22,
+                facingLeft: ZombieX < cuteMonster.x,
+                animIndex: 0
+            });
+        }
+
+        function createHealthPackClone() {
+            healthPacks.push({
+                x: cuteMonster.x,
+                y: cuteMonster.y,
+                radius: 17
             });
         }
 
         /* =========================================================
-           CUSTOM VECTOR SPRITE RENDERERS (MATCHING BLAKE'S ART)
+           CUSTOM VECTOR COSTUMES MATCHING BLAKE'S SPRITE SHEETS
            ========================================================= */
-        function drawCosmicSpace(ctx, w, h, tick) {
-            const grad = ctx.createRadialGradient(w * 0.5, h * 0.5, 20, w * 0.5, h * 0.5, w * 0.75);
+
+        // 1. Backdrop: Dark_Space
+        function drawDarkSpaceBackdrop(ctx, w, h, tick) {
+            const grad = ctx.createRadialGradient(w * 0.5, h * 0.5, 20, w * 0.5, h * 0.5, w * 0.78);
             grad.addColorStop(0, '#180d3d');
             grad.addColorStop(0.6, '#0d0724');
             grad.addColorStop(1, '#060312');
             ctx.fillStyle = grad;
             ctx.fillRect(0, 0, w, h);
 
-            // Gold stars & 4-point sparkles like the Scoolcode background
-            for (let i = 0; i < 34; i++) {
-                const sx = (i * 113 + tick * 0.25) % w;
+            for (let i = 0; i < 38; i++) {
+                const sx = (i * 113 + tick * 0.15) % w;
                 const sy = (i * 67 + Math.sin(i) * 20) % h;
                 const pulse = 0.4 + 0.5 * Math.sin(tick * 0.05 + i);
                 ctx.fillStyle = `rgba(217, 155, 56, ${pulse})`;
@@ -812,341 +936,813 @@
             }
         }
 
-        function drawZombieSprite(ctx, x, y) {
+        // 2. Backdrop: Try_Again_Dragon (Game Over Screen matching sprite sheet)
+        function drawTryAgainDragonScene() {
+            const w = simCanvas.width;
+            const h = simCanvas.height;
+            const ctx = simCtx;
+
+            // Dusk purple-to-magenta-to-orange sky
+            const sky = ctx.createLinearGradient(0, 0, 0, h);
+            sky.addColorStop(0, '#312e81');
+            sky.addColorStop(0.55, '#6b21a8');
+            sky.addColorStop(1, '#c2410c');
+            ctx.fillStyle = sky;
+            ctx.fillRect(0, 0, w, h);
+
+            // Faint stars in upper dusk sky
+            ctx.fillStyle = 'rgba(255,255,255,0.45)';
+            for (let i = 0; i < 18; i++) {
+                ctx.beginPath();
+                ctx.arc((i * 89) % w, (i * 37) % (h * 0.45), 1.4, 0, Math.PI * 2);
+                ctx.fill();
+            }
+
+            // Brown Rocky Cliff on the Left-Center
+            const cliffX = w * 0.25;
+            const cliffTopY = h * 0.48;
+            ctx.fillStyle = '#784421';
+            ctx.strokeStyle = '#3e1f0d';
+            ctx.lineWidth = 2.5;
+            ctx.beginPath();
+            ctx.moveTo(cliffX - 55, h);
+            ctx.lineTo(cliffX - 42, cliffTopY);
+            ctx.lineTo(cliffX + 42, cliffTopY);
+            ctx.lineTo(cliffX + 58, h);
+            ctx.closePath();
+            ctx.fill();
+            ctx.stroke();
+
+            // Cute Grey-Green Dragon sitting on the cliff
+            ctx.save();
+            ctx.translate(cliffX, cliffTopY - 26);
+
+            // Dragon body & tail
+            ctx.fillStyle = '#52665a';
+            ctx.strokeStyle = '#1f2923';
+            ctx.lineWidth = 2;
+            ctx.beginPath();
+            ctx.ellipse(0, 8, 17, 19, 0, 0, Math.PI * 2);
+            ctx.fill();
+            ctx.stroke();
+
+            // Dragon head & spiky ears
+            ctx.beginPath();
+            ctx.arc(0, -14, 15, 0, Math.PI * 2);
+            ctx.fill();
+            ctx.stroke();
+
+            // Big sad cartoon eyes
+            ctx.fillStyle = '#bef264';
+            ctx.beginPath();
+            ctx.arc(-5, -15, 5, 0, Math.PI * 2);
+            ctx.arc(5, -15, 5, 0, Math.PI * 2);
+            ctx.fill();
+            ctx.fillStyle = '#090d16';
+            ctx.beginPath();
+            ctx.arc(-4.5, -14, 2.2, 0, Math.PI * 2);
+            ctx.arc(4.5, -14, 2.2, 0, Math.PI * 2);
+            ctx.fill();
+
+            // Little white fangs
+            ctx.fillStyle = '#ffffff';
+            ctx.beginPath();
+            ctx.moveTo(-6, -6); ctx.lineTo(-4, -2); ctx.lineTo(-2, -6);
+            ctx.moveTo(2, -6); ctx.lineTo(4, -2); ctx.lineTo(6, -6);
+            ctx.fill();
+
+            // Dragon holding white flag with red sad face
+            ctx.strokeStyle = '#92400e';
+            ctx.lineWidth = 2.5;
+            ctx.beginPath();
+            ctx.moveTo(10, 8);
+            ctx.lineTo(34, -18);
+            ctx.stroke();
+
+            ctx.save();
+            ctx.translate(34, -18);
+            ctx.rotate(0.28);
+            ctx.fillStyle = '#f8fafc';
+            ctx.strokeStyle = '#94a3b8';
+            ctx.lineWidth = 1.5;
+            ctx.fillRect(0, 0, 24, 17);
+            ctx.strokeRect(0, 0, 24, 17);
+            // Red sad face on flag
+            ctx.fillStyle = '#dc2626';
+            ctx.beginPath();
+            ctx.arc(9, 6, 1.5, 0, Math.PI * 2);
+            ctx.arc(15, 6, 1.5, 0, Math.PI * 2);
+            ctx.fill();
+            ctx.strokeStyle = '#dc2626';
+            ctx.beginPath();
+            ctx.arc(12, 13, 3.5, Math.PI, 0);
+            ctx.stroke();
+            ctx.restore();
+            ctx.restore();
+
+            // Bold Red Text: "NEVER GIVE UP! TRY AGAIN!"
+            ctx.textAlign = 'center';
+            ctx.fillStyle = '#dc2626';
+            ctx.strokeStyle = '#450a0a';
+            ctx.lineWidth = 4;
+            ctx.font = 'bold 20px "Fredoka", sans-serif';
+            ctx.strokeText('NEVER GIVE UP!', w * 0.68, h * 0.34);
+            ctx.fillText('NEVER GIVE UP!', w * 0.68, h * 0.34);
+
+            ctx.font = 'bold 28px "Fredoka", sans-serif';
+            ctx.strokeText('TRY AGAIN!', w * 0.68, h * 0.48);
+            ctx.fillText('TRY AGAIN!', w * 0.68, h * 0.48);
+
+            // Zombie's Speech Bubble with exact survival stats
+            const bubbleW = Math.min(w - 32, 370);
+            const bubbleX = w * 0.5 - bubbleW / 2;
+            const bubbleY = h * 0.58;
+            ctx.fillStyle = 'rgba(255, 255, 255, 0.96)';
+            ctx.strokeStyle = '#0f172a';
+            ctx.lineWidth = 2.5;
+            ctx.beginPath();
+            ctx.roundRect(bubbleX, bubbleY, bubbleW, 44, 12);
+            ctx.fill();
+            ctx.stroke();
+
+            ctx.fillStyle = '#0f172a';
+            ctx.font = 'bold 13px "Plus Jakarta Sans", sans-serif';
+            ctx.fillText(`🧟 "${gameOverMessage}"`, w * 0.5, bubbleY + 26);
+
+            // Clickable Play Again Prompt at bottom
+            ctx.fillStyle = '#ff7b00';
+            ctx.beginPath();
+            ctx.roundRect(w * 0.5 - 85, h * 0.78, 170, 36, 10);
+            ctx.fill();
+            ctx.fillStyle = '#070414';
+            ctx.font = 'bold 14px "Fredoka", sans-serif';
+            ctx.fillText('↻ PLAY AGAIN', w * 0.5, h * 0.78 + 23);
+        }
+
+        // Allow clicking canvas directly on Game Over screen to restart
+        simCanvas.addEventListener('click', () => {
+            if (simGameOver) startMiniGame();
+        });
+
+        // 3. Actor Costume: Zombie_Idle (matches image_9ffb86.png)
+        function drawZombieIdle(ctx, x, y, radius) {
+            const scale = radius / 20;
             ctx.save();
             ctx.translate(x, y);
+            ctx.scale(scale, scale);
 
-            // Subtle green aura
+            // Subtle green protection aura
             ctx.beginPath();
-            ctx.arc(0, 0, 30, 0, Math.PI * 2);
+            ctx.arc(0, 0, 26, 0, Math.PI * 2);
             ctx.fillStyle = 'rgba(92, 230, 25, 0.14)';
             ctx.fill();
 
-            // Tattered white shirt & blue shorts
+            // Thin olive torso & arms
+            ctx.fillStyle = '#737939';
+            ctx.fillRect(-4, 7, 8, 17);
+            ctx.strokeStyle = '#737939';
+            ctx.lineWidth = 3.2;
+            ctx.beginPath();
+            ctx.moveTo(-9, 10); ctx.lineTo(-12, 24);
+            ctx.moveTo(9, 10); ctx.lineTo(12, 24);
+            // Legs & bare feet
+            ctx.moveTo(-4, 29); ctx.lineTo(-5, 38); ctx.lineTo(-9, 39);
+            ctx.moveTo(4, 29); ctx.lineTo(5, 38); ctx.lineTo(9, 39);
+            ctx.stroke();
+
+            // Pale lavender open button-up shirt
             ctx.fillStyle = '#cbd5e1';
-            ctx.fillRect(-10, 8, 20, 16);
-            ctx.fillStyle = '#7dd3fc';
-            ctx.fillRect(-9, 24, 18, 8);
-
-            // Zombie legs & arms
-            ctx.strokeStyle = '#8fa354';
-            ctx.lineWidth = 4;
+            ctx.strokeStyle = '#94a3b8';
+            ctx.lineWidth = 1.2;
             ctx.beginPath();
-            ctx.moveTo(-5, 32); ctx.lineTo(-6, 40);
-            ctx.moveTo(5, 32); ctx.lineTo(6, 40);
-            ctx.moveTo(-10, 11); ctx.lineTo(-15, 22);
-            ctx.moveTo(10, 11); ctx.lineTo(15, 22);
-            ctx.stroke();
-
-            // Olive-green cartoon head
-            ctx.fillStyle = '#9db35b';
-            ctx.strokeStyle = '#3f4d1c';
-            ctx.lineWidth = 2;
-            ctx.beginPath();
-            ctx.ellipse(0, -6, 17, 15, 0, 0, Math.PI * 2);
+            ctx.roundRect(-10, 7, 7, 16, 2);
+            ctx.roundRect(3, 7, 7, 16, 2);
             ctx.fill();
             ctx.stroke();
 
-            // Big yellow cartoon eyes
+            // Light blue polka-dot ragged shorts
+            ctx.fillStyle = '#93c5fd';
+            ctx.fillRect(-8, 22, 16, 9);
+            ctx.fillStyle = '#475569';
+            ctx.beginPath();
+            ctx.arc(-4, 25, 1.3, 0, Math.PI * 2);
+            ctx.arc(3, 27, 1.3, 0, Math.PI * 2);
+            ctx.arc(-1, 28, 1.2, 0, Math.PI * 2);
+            ctx.fill();
+
+            // Oversized round olive head
+            ctx.fillStyle = '#8d9448';
+            ctx.strokeStyle = '#484c20';
+            ctx.lineWidth = 1.8;
+            ctx.beginPath();
+            ctx.ellipse(0, -8, 16, 15, 0, 0, Math.PI * 2);
+            ctx.fill();
+            ctx.stroke();
+
+            // 3 tiny green hair sprouts on top
+            ctx.strokeStyle = '#84cc16';
+            ctx.lineWidth = 1.6;
+            ctx.beginPath();
+            ctx.moveTo(0, -23); ctx.lineTo(-3, -27);
+            ctx.moveTo(0, -23); ctx.lineTo(2, -28);
+            ctx.stroke();
+
+            // Big yellow eyes with dark red pupils
             ctx.fillStyle = '#fef08a';
+            ctx.strokeStyle = '#5c5317';
+            ctx.lineWidth = 1.2;
             ctx.beginPath();
-            ctx.arc(-6, -8, 5.5, 0, Math.PI * 2);
-            ctx.arc(6, -7, 4.8, 0, Math.PI * 2);
+            ctx.arc(-6, -10, 5.6, 0, Math.PI * 2);
+            ctx.arc(6, -10, 5.2, 0, Math.PI * 2);
             ctx.fill();
-            ctx.fillStyle = '#1e293b';
+            ctx.stroke();
+
+            ctx.fillStyle = '#7f1d1d';
             ctx.beginPath();
-            ctx.arc(-6, -8, 1.8, 0, Math.PI * 2);
-            ctx.arc(6, -7, 1.6, 0, Math.PI * 2);
+            ctx.arc(-5.5, -10, 1.8, 0, Math.PI * 2);
+            ctx.arc(5.2, -10, 1.7, 0, Math.PI * 2);
             ctx.fill();
 
-            // Goofy teeth
+            // Crooked mouth & buck teeth
+            ctx.fillStyle = '#3f421b';
+            ctx.beginPath();
+            ctx.arc(0, -1, 7, 0.1, Math.PI - 0.1);
+            ctx.fill();
             ctx.fillStyle = '#fef9c3';
-            ctx.fillRect(-4, 2, 3, 4);
-            ctx.fillRect(1, 2, 3, 3);
+            ctx.fillRect(-3, 0, 2.5, 4);
+            ctx.fillRect(0.5, 0, 2.5, 3.5);
+            ctx.fillRect(-1.5, 4, 2.2, 2.5);
+
             ctx.restore();
         }
 
-        function drawPumpkinSprite(ctx, x, y) {
+        // 4. Actor Costume: Cute_Monster_1 (matches image_9ffe71.png)
+        function drawCuteMonster(ctx, x, y, tick) {
             ctx.save();
-            ctx.translate(x, y);
+            ctx.translate(x, y + Math.sin(tick * 0.08) * 3);
 
-            // Warm orange shield glow
+            // Cyan spawner aura
             ctx.beginPath();
-            ctx.arc(0, 0, 34, 0, Math.PI * 2);
-            ctx.fillStyle = 'rgba(255, 123, 0, 0.22)';
+            ctx.arc(0, 0, 32, 0, Math.PI * 2);
+            ctx.fillStyle = 'rgba(45, 212, 191, 0.18)';
             ctx.fill();
 
-            // Green stem
-            ctx.fillStyle = '#3f6212';
-            ctx.strokeStyle = '#1a2e05';
+            // Left & Right Teal Fin/Wing Ears
+            ctx.fillStyle = '#2b7a85';
+            ctx.strokeStyle = '#134e4a';
+            ctx.lineWidth = 1.8;
+            // Left wing
+            ctx.beginPath();
+            ctx.moveTo(-17, -2);
+            ctx.lineTo(-33, -11);
+            ctx.lineTo(-33, 12);
+            ctx.lineTo(-17, 4);
+            ctx.closePath();
+            ctx.fill();
+            ctx.stroke();
+            // Right wing
+            ctx.beginPath();
+            ctx.moveTo(17, -2);
+            ctx.lineTo(33, -11);
+            ctx.lineTo(33, 12);
+            ctx.lineTo(17, 4);
+            ctx.closePath();
+            ctx.fill();
+            ctx.stroke();
+
+            // 2 White Sprinkle-Spotted Horns
+            ctx.fillStyle = '#ecfeff';
+            ctx.beginPath();
+            ctx.moveTo(-12, -11); ctx.lineTo(-11, -24); ctx.lineTo(-5, -15); ctx.closePath();
+            ctx.moveTo(12, -11); ctx.lineTo(11, -24); ctx.lineTo(5, -15); ctx.closePath();
+            ctx.fill();
+            ctx.stroke();
+            // Colorful sprinkles on horns
+            ctx.fillStyle = '#f43f5e';
+            ctx.fillRect(-10, -18, 2, 2);
+            ctx.fillStyle = '#eab308';
+            ctx.fillRect(8, -18, 2, 2);
+
+            // Round Teal Body
+            ctx.fillStyle = '#2d828e';
+            ctx.strokeStyle = '#113c42';
             ctx.lineWidth = 2;
             ctx.beginPath();
-            ctx.roundRect(-4, -27, 8, 9, 3);
+            ctx.arc(0, 0, 19, 0, Math.PI * 2);
             ctx.fill();
             ctx.stroke();
 
-            // Pumpkin lobes
+            // 3 Big Cartoon Eyes (1 top center, 2 lower side)
+            const eyes = [
+                { ex: 0, ey: -7, er: 5.5 },
+                { ex: -9, ey: 2, er: 5 },
+                { ex: 9, ey: 2, er: 5 }
+            ];
+            for (const eye of eyes) {
+                ctx.fillStyle = '#ffffff';
+                ctx.beginPath();
+                ctx.arc(eye.ex, eye.ey, eye.er, 0, Math.PI * 2);
+                ctx.fill();
+                ctx.stroke();
+
+                ctx.fillStyle = '#090d16';
+                ctx.beginPath();
+                ctx.arc(eye.ex, eye.ey, eye.er * 0.55, 0, Math.PI * 2);
+                ctx.fill();
+
+                ctx.fillStyle = '#ffffff';
+                ctx.beginPath();
+                ctx.arc(eye.ex - 1.3, eye.ey - 1.3, 1.4, 0, Math.PI * 2);
+                ctx.fill();
+            }
+
+            // Wide Red Toothy Smile
+            ctx.fillStyle = '#991b1b';
+            ctx.beginPath();
+            ctx.arc(0, 8, 8.5, 0.1, Math.PI - 0.1);
+            ctx.fill();
+            ctx.fillStyle = '#fef08a';
+            ctx.beginPath();
+            ctx.moveTo(-5, 9); ctx.lineTo(-3.5, 12); ctx.lineTo(-2, 9);
+            ctx.moveTo(2, 9); ctx.lineTo(3.5, 12); ctx.lineTo(5, 9);
+            ctx.fill();
+
+            ctx.restore();
+        }
+
+        // 5. Actor Costumes: Pumpkin_Empty & Pumkin_Lit (matches image_9ffeaf.png)
+        function drawPumpkinActor(ctx, x, y, isLit, facingLeft) {
+            const scale = isLit ? 1.24 : 1.0;
+            ctx.save();
+            ctx.translate(x, y);
+            if (facingLeft) ctx.scale(-scale, scale);
+            else ctx.scale(scale, scale);
+
+            // Aura glows brighter yellow when Pumkin_Lit!
+            ctx.beginPath();
+            ctx.arc(0, 0, 32, 0, Math.PI * 2);
+            ctx.fillStyle = isLit ? 'rgba(250, 204, 21, 0.36)' : 'rgba(255, 123, 0, 0.18)';
+            ctx.fill();
+
+            // Pumpkin lobes with bold black cartoon outlines
+            ctx.fillStyle = '#ea580c';
+            ctx.strokeStyle = '#140800';
+            ctx.lineWidth = 2.6;
+            ctx.beginPath();
+            ctx.ellipse(-14, 0, 13, 18, 0, 0, Math.PI * 2);
+            ctx.fill();
+            ctx.stroke();
+
+            ctx.beginPath();
+            ctx.ellipse(14, 0, 13, 18, 0, 0, Math.PI * 2);
+            ctx.fill();
+            ctx.stroke();
+
             ctx.fillStyle = '#ff6b00';
-            ctx.strokeStyle = '#1c0a00';
-            ctx.lineWidth = 2.5;
             ctx.beginPath();
-            ctx.ellipse(-14, 0, 14, 19, 0, 0, Math.PI * 2);
+            ctx.ellipse(0, 0, 14, 20, 0, 0, Math.PI * 2);
             ctx.fill();
             ctx.stroke();
 
+            // Two small triangular nostrils
+            ctx.fillStyle = isLit ? '#fef08a' : '#1c0a00';
             ctx.beginPath();
-            ctx.ellipse(14, 0, 14, 19, 0, 0, Math.PI * 2);
-            ctx.fill();
-            ctx.stroke();
-
-            ctx.fillStyle = '#ff7b00';
-            ctx.beginPath();
-            ctx.ellipse(0, 0, 15, 21, 0, 0, Math.PI * 2);
-            ctx.fill();
-            ctx.stroke();
-
-            // Glowing yellow eyes & zig-zag grin
-            ctx.fillStyle = '#facc15';
-            ctx.beginPath();
-            ctx.moveTo(-15, -6); ctx.lineTo(-5, -3); ctx.lineTo(-11, 2); ctx.closePath();
-            ctx.moveTo(15, -6); ctx.lineTo(5, -3); ctx.lineTo(11, 2); ctx.closePath();
+            ctx.moveTo(-3, 0); ctx.lineTo(-1, -4); ctx.lineTo(-1, 0); ctx.closePath();
+            ctx.moveTo(3, 0); ctx.lineTo(1, -4); ctx.lineTo(1, 0); ctx.closePath();
             ctx.fill();
 
-            ctx.strokeStyle = '#facc15';
-            ctx.lineWidth = 2.8;
+            // Angry Slanted Eyes (Black when Pumpkin_Empty, Glowing Yellow when Pumkin_Lit)
+            ctx.fillStyle = isLit ? '#fef08a' : '#140800';
+            ctx.beginPath();
+            ctx.moveTo(-15, -7); ctx.lineTo(-4, -3); ctx.lineTo(-11, 2); ctx.closePath();
+            ctx.moveTo(15, -7); ctx.lineTo(4, -3); ctx.lineTo(11, 2); ctx.closePath();
+            ctx.fill();
+
+            // Zig-zag Jack-o'-lantern Mouth
+            ctx.strokeStyle = isLit ? '#fef08a' : '#140800';
+            ctx.lineWidth = 3.2;
             ctx.beginPath();
             ctx.moveTo(-16, 6);
             ctx.lineTo(-10, 12);
-            ctx.lineTo(-4, 7);
+            ctx.lineTo(-5, 7);
             ctx.lineTo(0, 12);
-            ctx.lineTo(4, 7);
+            ctx.lineTo(5, 7);
             ctx.lineTo(10, 12);
             ctx.lineTo(16, 6);
             ctx.stroke();
+
             ctx.restore();
         }
 
-        function drawMonsterSprite(ctx, e) {
+        // 6. Actor Costume: Firemonster_Moving_1..3 & Stab_1..3 (matches image_a0024f.png)
+        function drawFiremonsterActor(ctx, f, tick) {
             ctx.save();
-            ctx.translate(e.x, e.y);
+            ctx.translate(f.x, f.y);
+            // Drawn facing right by default; flip horizontally when moving left
+            if (f.facingLeft) ctx.scale(-1, 1);
 
-            if (e.type === 'fire') {
-                // Fire Monster (-30 Damage): Blazing crimson/orange body with fiery aura
-                ctx.beginPath();
-                ctx.arc(0, 0, e.radius + 7, 0, Math.PI * 2);
-                ctx.fillStyle = 'rgba(255, 59, 31, 0.28)';
-                ctx.fill();
+            const flicker = Math.sin(tick * 0.35 + f.animIndex) * 4;
 
-                ctx.fillStyle = '#dc2626';
-                ctx.strokeStyle = '#fef08a';
-                ctx.lineWidth = 2;
-                ctx.beginPath();
-                ctx.arc(0, 0, e.radius, 0, Math.PI * 2);
-                ctx.fill();
-                ctx.stroke();
-
-                // Horns & glowing eyes
-                ctx.fillStyle = '#facc15';
-                ctx.beginPath();
-                ctx.arc(-7, -5, 4.5, 0, Math.PI * 2);
-                ctx.arc(7, -5, 4.5, 0, Math.PI * 2);
-                ctx.fill();
-
-                // Jagged mouth
-                ctx.fillStyle = '#450a0a';
-                ctx.fillRect(-10, 5, 20, 7);
-            } else {
-                // Lava Golem (-15 Damage): Teal/molten cosmic creature inspired by Blake's sprite
-                ctx.beginPath();
-                ctx.arc(0, 0, e.radius + 6, 0, Math.PI * 2);
-                ctx.fillStyle = 'rgba(45, 212, 191, 0.22)';
-                ctx.fill();
-
-                ctx.fillStyle = '#2a7b88';
-                ctx.strokeStyle = '#0f292e';
-                ctx.lineWidth = 2;
-                ctx.beginPath();
-                ctx.arc(0, 0, e.radius, 0, Math.PI * 2);
-                ctx.fill();
-                ctx.stroke();
-
-                // Big cartoon eyes & sharp-toothed grin
-                ctx.fillStyle = '#ffffff';
-                ctx.beginPath();
-                ctx.arc(-7, -5, 5.5, 0, Math.PI * 2);
-                ctx.arc(7, -4, 5.5, 0, Math.PI * 2);
-                ctx.fill();
-                ctx.fillStyle = '#09061a';
-                ctx.beginPath();
-                ctx.arc(-7, -5, 2.8, 0, Math.PI * 2);
-                ctx.arc(7, -4, 2.8, 0, Math.PI * 2);
-                ctx.fill();
-
-                ctx.fillStyle = '#991b1b';
-                ctx.beginPath();
-                ctx.arc(0, 8, 7, 0, Math.PI);
-                ctx.fill();
-            }
-            ctx.restore();
-        }
-
-        function drawHealthPackSprite(ctx, p) {
-            ctx.save();
-            ctx.translate(p.x, p.y);
+            // Yellow trailing fire flames behind monster
+            ctx.fillStyle = '#facc15';
             ctx.beginPath();
-            ctx.arc(0, 0, p.radius + 5, 0, Math.PI * 2);
-            ctx.fillStyle = p.poisoned ? 'rgba(168, 85, 247, 0.28)' : 'rgba(92, 230, 25, 0.28)';
+            ctx.moveTo(-8, -14);
+            ctx.lineTo(-30 - flicker, -8);
+            ctx.lineTo(-22, -2);
+            ctx.lineTo(-34 + flicker, 4);
+            ctx.lineTo(-10, 10);
+            ctx.closePath();
             ctx.fill();
 
-            // Bold green (or poisoned purple) plus cross matching Blake's screenshot
-            ctx.fillStyle = p.poisoned ? '#a855f7' : '#5ce619';
-            ctx.strokeStyle = '#052e16';
-            ctx.lineWidth = 1.5;
-            ctx.fillRect(-13, -5, 26, 10);
-            ctx.fillRect(-5, -13, 10, 26);
+            // Long Wooden & Steel Trident Spear
+            ctx.strokeStyle = '#78350f';
+            ctx.lineWidth = 3;
+            ctx.beginPath();
+            ctx.moveTo(-22, 12);
+            ctx.lineTo(22, 12);
+            ctx.stroke();
+
+            // 3-pronged grey trident head
+            ctx.strokeStyle = '#64748b';
+            ctx.lineWidth = 2.4;
+            ctx.beginPath();
+            ctx.moveTo(22, 7); ctx.lineTo(31, 7);
+            ctx.moveTo(22, 12); ctx.lineTo(33, 12);
+            ctx.moveTo(22, 17); ctx.lineTo(31, 17);
+            ctx.moveTo(22, 7); ctx.lineTo(22, 17);
+            ctx.stroke();
+
+            // Red-crimson fiery body with jagged underbite jaw
+            ctx.fillStyle = '#dc2626';
+            ctx.strokeStyle = '#450a0a';
+            ctx.lineWidth = 2;
+            ctx.beginPath();
+            ctx.moveTo(-22, 0);
+            ctx.quadraticCurveTo(-8, -16, 10, -10);
+            ctx.lineTo(17, -2);
+            ctx.lineTo(13, 8);
+            ctx.lineTo(6, 3);
+            ctx.lineTo(1, 8);
+            ctx.lineTo(-4, 3);
+            ctx.lineTo(-12, 8);
+            ctx.closePath();
+            ctx.fill();
+            ctx.stroke();
+
+            // Angry yellow cartoon eyes
+            ctx.fillStyle = '#fef08a';
+            ctx.beginPath();
+            ctx.arc(3, -11, 4, 0, Math.PI * 2);
+            ctx.arc(10, -10, 3.6, 0, Math.PI * 2);
+            ctx.fill();
+            ctx.stroke();
+            ctx.fillStyle = '#090d16';
+            ctx.beginPath();
+            ctx.arc(4, -11, 1.5, 0, Math.PI * 2);
+            ctx.arc(11, -10, 1.4, 0, Math.PI * 2);
+            ctx.fill();
+
+            ctx.restore();
+        }
+
+        // 7. Actor Costume: Lava_Golem_Idle / Walk / Run (matches image_a002ed.jpg)
+        function drawLavaGolemActor(ctx, g, tick) {
+            ctx.save();
+            ctx.translate(g.x, g.y);
+            if (g.facingLeft) ctx.scale(-1, 1);
+
+            const step = Math.sin(tick * 0.25 + g.animIndex) * 3;
+
+            // Glowing orange crystal cluster on top of back
+            ctx.fillStyle = '#f59e0b';
+            ctx.strokeStyle = '#1c1917';
+            ctx.lineWidth = 1.6;
+            ctx.beginPath();
+            ctx.moveTo(-8, -16); ctx.lineTo(-4, -24); ctx.lineTo(1, -17);
+            ctx.lineTo(5, -23); ctx.lineTo(9, -15);
+            ctx.closePath();
+            ctx.fill();
+            ctx.stroke();
+
+            // Stocky charcoal rock legs
+            ctx.fillStyle = '#3f3f46';
+            ctx.strokeStyle = '#09090b';
+            ctx.lineWidth = 2;
+            ctx.fillRect(-11, 8 + step, 8, 12);
+            ctx.strokeRect(-11, 8 + step, 8, 12);
+            ctx.fillRect(3, 8 - step, 8, 12);
+            ctx.strokeRect(3, 8 - step, 8, 12);
+
+            // Bulky Charcoal Boulder Torso
+            ctx.beginPath();
+            ctx.roundRect(-15, -16, 30, 26, 7);
+            ctx.fill();
+            ctx.stroke();
+
+            // Glowing orange-yellow magma cracks across rock body
+            ctx.strokeStyle = '#fb923c';
+            ctx.lineWidth = 1.8;
+            ctx.beginPath();
+            ctx.moveTo(-12, -8); ctx.lineTo(-4, -3); ctx.lineTo(-9, 4);
+            ctx.moveTo(4, -12); ctx.lineTo(0, -4); ctx.lineTo(6, 3);
+            ctx.stroke();
+
+            // Heavy rock arm
+            ctx.fillStyle = '#52525b';
+            ctx.beginPath();
+            ctx.roundRect(-18, -8 - step, 9, 17, 4);
+            ctx.fill();
+            ctx.stroke();
+
+            // Glowing Yellow Eyes & Grumpy Frown
+            ctx.fillStyle = '#facc15';
+            ctx.beginPath();
+            ctx.moveTo(2, -10); ctx.lineTo(7, -8); ctx.lineTo(3, -6); ctx.closePath();
+            ctx.moveTo(13, -10); ctx.lineTo(8, -8); ctx.lineTo(12, -6); ctx.closePath();
+            ctx.fill();
+
+            ctx.strokeStyle = '#18181b';
+            ctx.lineWidth = 2;
+            ctx.beginPath();
+            ctx.moveTo(3, 1); ctx.lineTo(12, 1);
+            ctx.stroke();
+
+            ctx.restore();
+        }
+
+        // 8. Actor Costume: Health_Idle (matches image_a006ab.png)
+        function drawHealthIdle(ctx, x, y) {
+            ctx.save();
+            ctx.translate(x, y);
+
+            // Subtle lime-green glow
+            ctx.beginPath();
+            ctx.arc(0, 0, 22, 0, Math.PI * 2);
+            ctx.fillStyle = 'rgba(101, 219, 15, 0.24)';
+            ctx.fill();
+
+            // Bold Black Outline + Bright Lime-Green Cross
+            ctx.fillStyle = '#65db0f';
+            ctx.strokeStyle = '#050801';
+            ctx.lineWidth = 3.2;
+
+            ctx.beginPath();
+            ctx.moveTo(-5, -14);
+            ctx.lineTo(5, -14);
+            ctx.lineTo(5, -5);
+            ctx.lineTo(14, -5);
+            ctx.lineTo(14, 5);
+            ctx.lineTo(5, 5);
+            ctx.lineTo(5, 14);
+            ctx.lineTo(-5, 14);
+            ctx.lineTo(-5, 5);
+            ctx.lineTo(-14, 5);
+            ctx.lineTo(-14, -5);
+            ctx.lineTo(-5, -5);
+            ctx.closePath();
+            ctx.fill();
+            ctx.stroke();
+
             ctx.restore();
         }
 
         function renderBackdropPreview() {
-            if (simRunning) return;
-            drawCosmicSpace(simCtx, simCanvas.width, simCanvas.height, 0);
-            drawZombieSprite(simCtx, 48, simCanvas.height / 2);
-            drawPumpkinSprite(simCtx, 165, simCanvas.height / 2);
-            drawHealthPackSprite(simCtx, simCanvas.width - 55, simCanvas.height / 2);
+            if (simRunning || simGameOver) return;
+            drawDarkSpaceBackdrop(simCtx, simCanvas.width, simCanvas.height, 0);
+            drawZombieIdle(simCtx, zombie.x, zombie.y, 20);
+            drawPumpkinActor(simCtx, pumpkin.x, pumpkin.y, true, false);
+            drawCuteMonster(simCtx, cuteMonster.x, cuteMonster.y, 0);
+            drawHealthIdle(simCtx, simCanvas.width - 48, simCanvas.height * 0.45);
         }
 
+        /* =========================================================
+           MAIN GAME LOOP (60 FPS)
+           ========================================================= */
         function simLoop() {
             if (!simRunning) return;
+            frameCount++;
 
-            // Update Time & HUD
-            elapsedSeconds = Math.floor((Date.now() - startTime) / 1000);
-            document.getElementById('sim-monsters').textContent = monstersBlocked;
-            document.getElementById('sim-health').textContent = Math.max(0, health);
-            document.getElementById('sim-time').textContent = elapsedSeconds;
+            // 1. Every 1 second: TimeSeconds += 1, Zombie size += 1
+            secondAccumulator++;
+            if (secondAccumulator >= 60) {
+                secondAccumulator = 0;
+                TimeSeconds += 1;
+                zombie.size += 1;
+            }
 
-            // Move Pumpkin with Arrow Keys
+            // 2. Update ZombieX and ZombieY variables
+            ZombieX = zombie.x;
+            ZombieY = zombie.y;
+
+            // 3. Cute_Monster teleports to random positions every 0..2 seconds
+            cuteMonsterTimer++;
+            if (cuteMonsterTimer >= nextCuteTeleportFrames) {
+                cuteMonsterTimer = 0;
+                nextCuteTeleportFrames = randRangeInt(25, 120);
+                const pos = randomStagePosition(45);
+                cuteMonster.facingLeft = pos.x < cuteMonster.x;
+                cuteMonster.x = pos.x;
+                cuteMonster.y = pos.y;
+            }
+
+            // 4. Halloween_Pumpkin_Head movement (Arrow Keys, speed 5, bounceOffEdge)
+            const pRadius = getPumpkinRadius();
             if (keys.ArrowUp) pumpkin.y -= pumpkin.speed;
             if (keys.ArrowDown) pumpkin.y += pumpkin.speed;
-            if (keys.ArrowLeft) pumpkin.x -= pumpkin.speed;
-            if (keys.ArrowRight) pumpkin.x += pumpkin.speed;
+            if (keys.ArrowLeft) {
+                pumpkin.x -= pumpkin.speed;
+                pumpkin.facingLeft = true;
+            }
+            if (keys.ArrowRight) {
+                pumpkin.x += pumpkin.speed;
+                pumpkin.facingLeft = false;
+            }
+            // bounceOffEdge()
+            pumpkin.x = Math.max(pRadius, Math.min(simCanvas.width - pRadius, pumpkin.x));
+            pumpkin.y = Math.max(pRadius, Math.min(simCanvas.height - pRadius, pumpkin.y));
 
-            // Clamp inside canvas
-            pumpkin.x = Math.max(pumpkin.radius, Math.min(simCanvas.width - pumpkin.radius, pumpkin.x));
-            pumpkin.y = Math.max(pumpkin.radius, Math.min(simCanvas.height - pumpkin.radius, pumpkin.y));
+            if (pumpkin.litTimer > 0) {
+                pumpkin.litTimer--;
+            }
 
-            // Gentle Zombie patrol up/down
-            zombie.y = (simCanvas.height / 2) + Math.sin(Date.now() / 650) * (simCanvas.height * 0.26);
-
-            // Anti-Cheat Check: Is Pumpkin camping directly on top of the Zombie?
-            const distToZombie = Math.hypot(pumpkin.x - zombie.x, pumpkin.y - zombie.y);
-            if (distToZombie < pumpkin.radius + zombie.radius + 8) {
-                campTimer++;
-                if (campTimer > 60 && anticheatCooldown <= 0) {
-                    health -= 10;
-                    anticheatCooldown = 90;
-                    playTone('F2', 0.25);
-                    addFloatingText(pumpkin.x, pumpkin.y - 28, 'ANTI-CHEAT -10 HP!', '#ff3b1f');
-                    document.getElementById('anticheat-banner').classList.remove('hidden');
-                }
-            } else {
-                campTimer = Math.max(0, campTimer - 2);
-                if (anticheatCooldown <= 0) {
+            // 5. Zombie Anti-Cheat: if touching Halloween_Pumpkin_Head -> goTo(Position.random())
+            const zRadius = getZombieRadius();
+            if (Math.hypot(zombie.x - pumpkin.x, zombie.y - pumpkin.y) < zRadius + pRadius) {
+                const newPos = randomStagePosition(45);
+                zombie.x = newPos.x;
+                zombie.y = newPos.y;
+                ZombieX = zombie.x;
+                ZombieY = zombie.y;
+                anticheatBannerTimer = 110;
+                document.getElementById('anticheat-banner').classList.remove('hidden');
+                playTone('F3', 0.16);
+                addFloatingText(zombie.x, zombie.y - 25, 'ZOMBIE TELEPORTED!', '#fbbf24');
+            }
+            if (anticheatBannerTimer > 0) {
+                anticheatBannerTimer--;
+                if (anticheatBannerTimer === 0) {
                     document.getElementById('anticheat-banner').classList.add('hidden');
                 }
             }
-            if (anticheatCooldown > 0) anticheatCooldown--;
 
-            // Spawners
-            spawnTimer++;
-            const spawnRate = Math.max(42, 95 - elapsedSeconds);
-            if (spawnTimer >= spawnRate) {
-                spawnEnemy();
-                spawnTimer = 0;
+            // 6. Spawners (all spawn at Cute_Monster!)
+            fireSpawnTimer++;
+            if (fireSpawnTimer >= nextFireSpawnFrames) {
+                fireSpawnTimer = 0;
+                nextFireSpawnFrames = randRangeInt(5, 20) * 60;
+                createFiremonsterClone();
             }
 
-            packTimer++;
-            if (packTimer >= 250) {
-                spawnHealthPack();
-                packTimer = 0;
+            golemSpawnTimer++;
+            if (golemSpawnTimer >= nextGolemSpawnFrames) {
+                golemSpawnTimer = 0;
+                nextGolemSpawnFrames = randRangeInt(1, 10) * 60;
+                createLavaGolemClone();
             }
 
-            // Update Enemies
-            for (let i = enemies.length - 1; i >= 0; i--) {
-                const e = enemies[i];
-                const angle = Math.atan2(zombie.y - e.y, zombie.x - e.x);
-                e.x += Math.cos(angle) * e.speed;
-                e.y += Math.sin(angle) * e.speed;
+            healthSpawnTimer++;
+            if (healthSpawnTimer >= nextHealthSpawnFrames) {
+                healthSpawnTimer = 0;
+                nextHealthSpawnFrames = randRangeInt(10, 30) * 60;
+                createHealthPackClone();
+            }
 
-                // Monsters can poison a Health Pack if they touch it!
-                for (const p of packs) {
-                    if (!p.poisoned && Math.hypot(e.x - p.x, e.y - p.y) < e.radius + p.radius) {
-                        p.poisoned = true;
-                        addFloatingText(p.x, p.y - 16, 'PACK POISONED!', '#c084fc');
-                    }
+            // 7. Update Firemonster clones
+            for (let i = firemonsters.length - 1; i >= 0; i--) {
+                const f = firemonsters[i];
+                f.glideElapsed++;
+                const t = Math.min(1, f.glideElapsed / f.glideFrames);
+                f.x = f.startX + (f.targetX - f.startX) * t;
+                f.y = f.startY + (f.targetY - f.startY) * t;
+
+                // When glide finishes, retarget current (ZombieX, ZombieY) over 1..3s
+                if (t >= 1) {
+                    f.startX = f.x;
+                    f.startY = f.y;
+                    f.targetX = ZombieX;
+                    f.targetY = ZombieY;
+                    f.facingLeft = f.targetX < f.x;
+                    f.glideElapsed = 0;
+                    f.glideFrames = randRangeInt(1, 3) * 60;
                 }
 
-                // Check if Pumpkin blocks Monster
-                if (Math.hypot(pumpkin.x - e.x, pumpkin.y - e.y) < pumpkin.radius + e.radius) {
-                    monstersBlocked++;
+                // Touching Halloween_Pumpkin_Head -> Pumkin_Lit for 0.5s (30 frames) & deleteClone
+                if (Math.hypot(f.x - pumpkin.x, f.y - pumpkin.y) < f.radius + pRadius) {
+                    pumpkin.litTimer = 30;
                     playTone('E5', 0.09);
-                    addFloatingText(e.x, e.y - 15, 'BLOCKED!', '#ff9e2c');
-                    enemies.splice(i, 1);
+                    addFloatingText(f.x, f.y - 16, 'BLOCKED!', '#ff9e2c');
+                    firemonsters.splice(i, 1);
                     continue;
                 }
 
-                // Check if Monster hits Zombie
-                if (Math.hypot(zombie.x - e.x, zombie.y - e.y) < zombie.radius + e.radius) {
-                    health -= e.damage;
-                    playTone('C3', 0.18);
-                    addFloatingText(zombie.x + 20, zombie.y - 20, `-${e.damage} HP`, '#ff3b1f');
-                    enemies.splice(i, 1);
+                // Touching Zombie -> Health -= 30 & deleteClone
+                if (Math.hypot(f.x - zombie.x, f.y - zombie.y) < f.radius + zRadius) {
+                    Health -= 30;
+                    playTone('C3', 0.2);
+                    addFloatingText(zombie.x, zombie.y - 22, '-30 HP!', '#ff3b1f');
+                    firemonsters.splice(i, 1);
                     continue;
                 }
             }
 
-            // Update Health Packs
-            for (let i = packs.length - 1; i >= 0; i--) {
-                const p = packs[i];
-                p.life--;
-                if (p.life <= 0) {
-                    packs.splice(i, 1);
+            // 8. Update Lava_Golem clones
+            for (let i = lavaGolems.length - 1; i >= 0; i--) {
+                const g = lavaGolems[i];
+                g.glideElapsed++;
+                const t = Math.min(1, g.glideElapsed / g.glideFrames);
+                g.x = g.startX + (g.targetX - g.startX) * t;
+                g.y = g.startY + (g.targetY - g.startY) * t;
+
+                if (t >= 1) {
+                    g.startX = g.x;
+                    g.startY = g.y;
+                    g.targetX = ZombieX;
+                    g.targetY = ZombieY;
+                    g.facingLeft = g.targetX < g.x;
+                    g.glideElapsed = 0;
+                    g.glideFrames = randRangeInt(1, 3) * 60;
+                }
+
+                // Touching Halloween_Pumpkin_Head -> Pumkin_Lit for 0.5s & deleteClone
+                if (Math.hypot(g.x - pumpkin.x, g.y - pumpkin.y) < g.radius + pRadius) {
+                    pumpkin.litTimer = 30;
+                    playTone('E5', 0.09);
+                    addFloatingText(g.x, g.y - 16, 'BLOCKED!', '#ff9e2c');
+                    lavaGolems.splice(i, 1);
                     continue;
                 }
 
-                // Pumpkin collects Health Pack
-                if (Math.hypot(pumpkin.x - p.x, pumpkin.y - p.y) < pumpkin.radius + p.radius) {
-                    if (p.poisoned) {
-                        health -= 5;
-                        playTone('D3', 0.16);
-                        addFloatingText(p.x, p.y - 15, 'POISONED! -5 HP', '#c084fc');
-                    } else {
-                        health = Math.min(100, health + 25);
-                        playTone('G5', 0.15);
-                        addFloatingText(p.x, p.y - 15, '+25 HEALTH!', '#5ce619');
+                // Touching Zombie -> Health -= 15 & deleteClone
+                if (Math.hypot(g.x - zombie.x, g.y - zombie.y) < g.radius + zRadius) {
+                    Health -= 15;
+                    playTone('D3', 0.18);
+                    addFloatingText(zombie.x, zombie.y - 22, '-15 HP!', '#fb923c');
+                    lavaGolems.splice(i, 1);
+                    continue;
+                }
+            }
+
+            // 9. Update Health_Pack clones
+            for (let i = healthPacks.length - 1; i >= 0; i--) {
+                const hp = healthPacks[i];
+
+                // Touching Halloween_Pumpkin_Head -> Health += 25 & deleteClone
+                if (Math.hypot(hp.x - pumpkin.x, hp.y - pumpkin.y) < hp.radius + pRadius) {
+                    Health += 25;
+                    playTone('G5', 0.14);
+                    addFloatingText(hp.x, hp.y - 16, '+25 HEALTH!', '#5ce619');
+                    healthPacks.splice(i, 1);
+                    continue;
+                }
+
+                // Touching Firemonster or Lava_Golem -> Health -= 5 & deleteClone
+                let hitByMonster = false;
+                for (const f of firemonsters) {
+                    if (Math.hypot(hp.x - f.x, hp.y - f.y) < hp.radius + f.radius) {
+                        hitByMonster = true;
+                        break;
                     }
-                    packs.splice(i, 1);
+                }
+                if (!hitByMonster) {
+                    for (const g of lavaGolems) {
+                        if (Math.hypot(hp.x - g.x, hp.y - g.y) < hp.radius + g.radius) {
+                            hitByMonster = true;
+                            break;
+                        }
+                    }
+                }
+
+                if (hitByMonster) {
+                    Health -= 5;
+                    playTone('B2', 0.16);
+                    addFloatingText(hp.x, hp.y - 16, 'MONSTER HIT PACK! -5 HP', '#c084fc');
+                    healthPacks.splice(i, 1);
                 }
             }
 
-            if (health <= 0) {
-                document.getElementById('sim-health').textContent = '0';
-                endMiniGame();
+            updateHudDOM();
+
+            // 10. Check End Condition: while not (Health <= 0) -> broadcast("End")
+            if (Health <= 0) {
+                triggerEndBroadcast();
                 return;
             }
 
-            // Render Frame
-            drawCosmicSpace(simCtx, simCanvas.width, simCanvas.height, Date.now() * 0.04);
+            // 11. Draw Stage & All Actors
+            drawDarkSpaceBackdrop(simCtx, simCanvas.width, simCanvas.height, frameCount);
 
-            for (const p of packs) drawHealthPackSprite(simCtx, p);
-            drawZombieSprite(simCtx, zombie.x, zombie.y);
-            drawPumpkinSprite(simCtx, pumpkin.x, pumpkin.y);
-            for (const e of enemies) drawMonsterSprite(simCtx, e);
+            for (const hp of healthPacks) drawHealthIdle(simCtx, hp.x, hp.y);
+            drawCuteMonster(simCtx, cuteMonster.x, cuteMonster.y, frameCount);
+            drawZombieIdle(simCtx, zombie.x, zombie.y, zRadius);
+            drawPumpkinActor(simCtx, pumpkin.x, pumpkin.y, pumpkin.litTimer > 0, pumpkin.facingLeft);
+            for (const g of lavaGolems) drawLavaGolemActor(simCtx, g, frameCount);
+            for (const f of firemonsters) drawFiremonsterActor(simCtx, f, frameCount);
 
-            // Draw Floating Damage/Heal Popups
+            // Floating Popups
             simCtx.textAlign = 'center';
             for (let i = floatingTexts.length - 1; i >= 0; i--) {
                 const ft = floatingTexts[i];
-                ft.y -= 0.9;
+                ft.y -= 0.85;
                 ft.life--;
                 simCtx.font = 'bold 13px "JetBrains Mono", monospace';
                 simCtx.fillStyle = ft.color;
