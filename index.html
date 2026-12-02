@@ -1,0 +1,1161 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MONSTER ATTACK — Created by Blake | Logiscool Scoolcode</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Fredoka for bold arcade headers, Plus Jakarta Sans for crisp readability, JetBrains Mono for HUD stats -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@600;700&family=JetBrains+Mono:wght@600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <!-- FontAwesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <!-- Tone.js for procedural arcade sound effects in the playable mini-preview -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/tone/14.8.49/Tone.js"></script>
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        display: ['Fredoka', 'sans-serif'],
+                        sans: ['Plus Jakarta Sans', 'sans-serif'],
+                        mono: ['JetBrains Mono', 'monospace'],
+                    },
+                    colors: {
+                        cosmic: {
+                            950: '#070414',
+                            900: '#09061a',
+                            800: '#160c36',
+                            700: '#231352',
+                        },
+                        pumpkin: {
+                            DEFAULT: '#ff7b00',
+                            glow: '#ff9e2c',
+                            dark: '#cc5500'
+                        },
+                        zombie: {
+                            DEFAULT: '#5ce619',
+                            dark: '#389e08'
+                        },
+                        lava: {
+                            DEFAULT: '#ff3b1f',
+                            dark: '#b91c1c'
+                        }
+                    },
+                    boxShadow: {
+                        'pumpkin': '0 0 25px rgba(255, 123, 0, 0.45)',
+                        'zombie': '0 0 25px rgba(92, 230, 25, 0.35)',
+                        'lava': '0 0 25px rgba(255, 59, 31, 0.4)',
+                        'card': '0 10px 30px -5px rgba(0, 0, 0, 0.6)',
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        /* Cosmic Night-Sky Background matching Blake's Scoolcode screenshot */
+        body {
+            background: radial-gradient(ellipse at top, #1b0f42 0%, #0d0824 55%, #070414 100%);
+            color: #f8fafc;
+            overflow-x: hidden;
+        }
+
+        /* Starfield Canvas behind page */
+        #starfield {
+            position: fixed;
+            inset: 0;
+            z-index: 0;
+            pointer-events: none;
+        }
+
+        /* Glowing Text Effects */
+        .text-glow-pumpkin {
+            text-shadow: 0 0 18px rgba(255, 123, 0, 0.65), 0 4px 0 #7c2d12;
+        }
+        .text-glow-zombie {
+            text-shadow: 0 0 15px rgba(92, 230, 25, 0.6);
+        }
+
+        /* Floating Pumpkin Animation */
+        @keyframes floatBounce {
+            0%, 100% { transform: translateY(0px) rotate(-2deg); }
+            50% { transform: translateY(-8px) rotate(2deg); }
+        }
+        .animate-pumpkin {
+            animation: floatBounce 3.8s ease-in-out infinite;
+        }
+
+        /* Tactile Keycap Buttons */
+        .keycap {
+            box-shadow: 0 4px 0 #0f172a, 0 6px 12px rgba(0,0,0,0.5);
+            transition: all 0.08s ease;
+            user-select: none;
+        }
+        .keycap:active, .keycap.active-key {
+            transform: translateY(3px);
+            box-shadow: 0 1px 0 #0f172a;
+            background-color: #ff7b00;
+            color: #09061a;
+            border-color: #ff9e2c;
+        }
+
+        /* Subtle glassmorphism panel */
+        .cosmic-panel {
+            background: rgba(22, 12, 54, 0.72);
+            backdrop-filter: blur(12px);
+            border: 1px solid rgba(255, 255, 255, 0.12);
+        }
+    </style>
+</head>
+<body class="font-sans antialiased selection:bg-pumpkin selection:text-cosmic-950">
+
+    <!-- Animated Gold Stars & Cross-Sparkles Background -->
+    <canvas id="starfield"></canvas>
+
+    <!-- Sticky Arcade Navigation -->
+    <header class="sticky top-0 z-50 px-4 pt-3 sm:px-6">
+        <nav class="mx-auto max-w-6xl rounded-2xl border border-white/15 bg-cosmic-900/85 px-4 py-3 shadow-card backdrop-blur-md sm:px-6">
+            <div class="flex flex-wrap items-center justify-between gap-3">
+                <!-- Logo & Title -->
+                <a href="#" class="flex items-center gap-3 group">
+                    <div class="flex h-10 w-10 items-center justify-center rounded-xl bg-gradient-to-br from-pumpkin to-amber-500 text-cosmic-950 shadow-pumpkin transition-transform group-hover:scale-110">
+                        <!-- Custom Mini Pumpkin Icon -->
+                        <svg class="h-6 w-6" viewBox="0 0 64 64" fill="currentColor">
+                            <path d="M35 12c0-3 2-5 5-6l-2-4c-5 1-8 5-9 10-7-1-13 2-16 8-5 2-9 8-9 16 0 11 7 20 16 20 3 0 5-1 7-2 2 1 3 2 5 2s3-1 5-2c2 1 4 2 7 2 9 0 16-9 16-20 0-8-4-14-9-16-3-6-9-9-16-8z"/>
+                        </svg>
+                    </div>
+                    <div>
+                        <span class="font-display text-lg font-bold tracking-wide text-white sm:text-xl">MONSTER ATTACK</span>
+                        <span class="block text-[11px] font-bold uppercase tracking-widest text-amber-400">By Blake • Logiscool</span>
+                    </div>
+                </a>
+
+                <!-- Quick Links -->
+                <div class="hidden md:flex items-center gap-7 text-sm font-bold text-slate-300">
+                    <a href="#preview-arena" class="hover:text-pumpkin transition-colors">Game Preview</a>
+                    <a href="#how-to-survive" class="hover:text-zombie transition-colors">How to Survive</a>
+                    <a href="#updates" class="hover:text-emerald-400 transition-colors">Updates</a>
+                    <a href="#meet-blake" class="hover:text-amber-400 transition-colors">Meet Blake</a>
+                </div>
+
+                <!-- Direct Play on Scoolcode Button -->
+                <a href="https://scoolcode.com/ide/6b06f8cfe8d15b5f12eaeddb?origin=https%3A%2F%2Fmy.logiscool.com%2Fapp%2Fproject%2F6b06f8cfe8d15b5f12eaeddb"
+                   target="_blank" rel="noopener noreferrer"
+                   class="inline-flex items-center gap-2 rounded-xl bg-gradient-to-r from-pumpkin to-orange-500 px-4 py-2.5 text-xs sm:text-sm font-extrabold text-cosmic-950 shadow-pumpkin transition-all hover:-translate-y-0.5 hover:brightness-110 active:translate-y-0">
+                    <i class="fa-solid fa-play"></i>
+                    <span>Play on Scoolcode</span>
+                    <i class="fa-solid fa-arrow-up-right-from-square text-xs opacity-80"></i>
+                </a>
+            </div>
+        </nav>
+    </header>
+
+    <!-- Main Content Container -->
+    <main class="relative z-10 mx-auto max-w-6xl px-4 pb-24 pt-8 sm:px-6 sm:pt-12">
+
+        <!-- 1. HERO SECTION -->
+        <section class="mb-16">
+            <div class="grid grid-cols-1 items-center gap-10 lg:grid-cols-12">
+                <!-- Left Column: Title, Story & Primary CTA -->
+                <div class="lg:col-span-6 space-y-6 text-center lg:text-left">
+                    <div class="inline-flex items-center gap-2 rounded-full border border-amber-400/30 bg-amber-400/10 px-4 py-1.5 text-xs font-extrabold uppercase tracking-wider text-amber-300">
+                        <i class="fa-solid fa-code text-pumpkin"></i>
+                        <span>Created in Scoolcode • Logiscool</span>
+                    </div>
+
+                    <h1 class="font-display text-5xl font-bold tracking-tight text-white sm:text-6xl lg:text-7xl text-glow-pumpkin">
+                        MONSTER <span class="text-pumpkin">ATTACK</span>
+                    </h1>
+
+                    <p class="mx-auto max-w-xl text-base leading-relaxed text-slate-300 sm:text-lg lg:mx-0">
+                        Protect your <span class="font-bold text-zombie">Zombie</span> from waves of cosmic monsters using your <span class="font-bold text-pumpkin">Pumpkin Shield</span>! Dodge Lava Golems, block Fire Monsters, and grab rare <span class="font-bold text-emerald-400">Health Packs</span> before the monsters poison them!
+                    </p>
+
+                    <!-- Primary & Secondary Action Buttons -->
+                    <div class="flex flex-col sm:flex-row items-center justify-center lg:justify-start gap-4 pt-2">
+                        <a href="https://scoolcode.com/ide/6b06f8cfe8d15b5f12eaeddb?origin=https%3A%2F%2Fmy.logiscool.com%2Fapp%2Fproject%2F6b06f8cfe8d15b5f12eaeddb"
+                           target="_blank" rel="noopener noreferrer"
+                           class="w-full sm:w-auto inline-flex items-center justify-center gap-3 rounded-2xl bg-gradient-to-r from-pumpkin via-orange-500 to-amber-500 px-7 py-4 font-display text-lg font-bold text-cosmic-950 shadow-pumpkin transition-all hover:-translate-y-1 hover:brightness-110">
+                            <i class="fa-solid fa-gamepad text-xl"></i>
+                            <span>Play Monster Attack on Scoolcode</span>
+                            <i class="fa-solid fa-external-link-alt text-sm"></i>
+                        </a>
+
+                        <a href="#preview-arena"
+                           class="w-full sm:w-auto inline-flex items-center justify-center gap-2 rounded-2xl border border-white/20 bg-white/10 px-6 py-4 text-sm font-extrabold text-white backdrop-blur-sm transition-all hover:bg-white/20">
+                            <i class="fa-solid fa-joystick text-zombie"></i>
+                            <span>Play Mini-Game</span>
+                        </a>
+                    </div>
+
+                    <!-- Quick Game Stats Strip -->
+                    <div class="grid grid-cols-3 gap-3 pt-2 max-w-md mx-auto lg:mx-0">
+                        <div class="rounded-xl border border-white/10 bg-cosmic-800/70 p-3 text-center">
+                            <div class="font-mono text-lg font-extrabold text-zombie">100 HP</div>
+                            <div class="text-[11px] font-semibold text-slate-400">Zombie Health</div>
+                        </div>
+                        <div class="rounded-xl border border-white/10 bg-cosmic-800/70 p-3 text-center">
+                            <div class="font-mono text-lg font-extrabold text-lava">-15 / -30</div>
+                            <div class="text-[11px] font-semibold text-slate-400">Monster Hits</div>
+                        </div>
+                        <div class="rounded-xl border border-white/10 bg-cosmic-800/70 p-3 text-center">
+                            <div class="font-mono text-lg font-extrabold text-emerald-400">+25 HP</div>
+                            <div class="text-[11px] font-semibold text-slate-400">Health Packs</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Right Column: Arcade Monitor Frame with Playable HTML5 Canvas Mini-Game -->
+                <div id="preview-arena" class="lg:col-span-6 scroll-mt-24">
+                    <div class="rounded-3xl border-2 border-pumpkin/50 bg-cosmic-900/95 p-3 sm:p-4 shadow-pumpkin">
+                        <!-- Top Monitor Header -->
+                        <div class="mb-3 flex flex-wrap items-center justify-between gap-2 rounded-2xl bg-cosmic-950/90 px-3.5 py-2.5 border border-white/10">
+                            <div class="flex items-center gap-2">
+                                <span class="h-3 w-3 rounded-full bg-rose-500"></span>
+                                <span class="h-3 w-3 rounded-full bg-amber-400"></span>
+                                <span class="h-3 w-3 rounded-full bg-zombie"></span>
+                                <span class="ml-1 font-mono text-xs font-bold text-slate-300">MONSTER_ATTACK_SIM.EXE</span>
+                            </div>
+
+                            <div class="flex items-center gap-2">
+                                <button onclick="toggleSimAudio()" id="sim-audio-btn" class="rounded-lg bg-white/10 px-2.5 py-1 text-xs font-bold text-slate-200 hover:bg-white/20" title="Toggle Sound">
+                                    <i id="sim-audio-icon" class="fa-solid fa-volume-high text-zombie"></i>
+                                </button>
+                                <button onclick="startMiniGame()" class="rounded-lg bg-pumpkin px-3 py-1 text-xs font-extrabold text-cosmic-950 hover:bg-amber-400 transition-colors">
+                                    <i class="fa-solid fa-rotate-right mr-1"></i>Restart
+                                </button>
+                            </div>
+                        </div>
+
+                        <!-- Playable HTML5 Canvas Mini-Game -->
+                        <div id="view-playable" class="relative overflow-hidden rounded-2xl border border-white/15 bg-[#09061a]">
+                            <!-- Canvas Container with Authentic Top-Left Black HUD Boxes -->
+                            <div id="sim-canvas-box" class="relative w-full h-[310px] sm:h-[350px]">
+                                <canvas id="miniGameCanvas" class="block w-full h-full"></canvas>
+
+                                <!-- Top-Left Black HUD Boxes matching Blake's Scoolcode UI -->
+                                <div class="pointer-events-none absolute top-3 left-3 flex flex-col gap-1.5 font-mono text-xs sm:text-sm font-bold">
+                                    <div class="rounded-md bg-black/85 px-2.5 py-1 text-white shadow">
+                                        Monsters: <span id="sim-monsters" class="text-amber-300">0</span>
+                                    </div>
+                                    <div class="rounded-md bg-black/85 px-2.5 py-1 text-white shadow">
+                                        Health: <span id="sim-health" class="text-zombie">100</span>
+                                    </div>
+                                    <div class="rounded-md bg-black/85 px-2.5 py-1 text-white shadow">
+                                        TimeSeconds: <span id="sim-time" class="text-cyan-300">0</span>
+                                    </div>
+                                </div>
+
+                                <!-- Anti-Cheat Warning Banner inside Canvas -->
+                                <div id="anticheat-banner" class="hidden absolute top-3 right-3 max-w-[230px] rounded-xl border-2 border-lava bg-red-950/95 px-3 py-2 text-center shadow-lava animate-bounce">
+                                    <div class="text-[11px] font-extrabold text-amber-300 uppercase tracking-wider">
+                                        <i class="fa-solid fa-triangle-exclamation text-lava mr-1"></i> ANTI-CHEAT!
+                                    </div>
+                                    <div class="text-[11px] font-semibold text-white">Don't block the zombie off! -10 HP!</div>
+                                </div>
+
+                                <!-- Start / Game Over Overlay -->
+                                <div id="sim-overlay" class="absolute inset-0 flex flex-col items-center justify-center bg-cosmic-950/85 p-5 text-center backdrop-blur-sm">
+                                    <div class="mb-2 text-3xl">🎃 🛡️ 🧟</div>
+                                    <h3 id="sim-overlay-title" class="font-display text-2xl font-bold text-white">Monster Attack — Live Preview</h3>
+                                    <p id="sim-overlay-desc" class="mt-1 max-w-sm text-xs sm:text-sm text-slate-300">
+                                        Steer the <strong class="text-pumpkin">Pumpkin</strong> with <strong class="text-amber-300">Arrow Keys</strong> to block Lava Golems (-15) &amp; Fire Monsters (-30), collect <strong class="text-zombie">Green Health Packs (+25)</strong> before monsters poison them (-5), and don't block the Zombie off!
+                                    </p>
+                                    <button onclick="startMiniGame()" class="mt-4 inline-flex items-center gap-2 rounded-xl bg-pumpkin px-6 py-2.5 font-display text-base font-bold text-cosmic-950 shadow-pumpkin hover:scale-105 transition-transform">
+                                        <i class="fa-solid fa-play"></i>
+                                        <span id="sim-start-text">Play Mini-Game</span>
+                                    </button>
+                                </div>
+                            </div>
+
+                            <!-- Touch / On-screen Arrow Pad for Mobile Users -->
+                            <div class="flex items-center justify-between bg-cosmic-950 px-4 py-2.5 border-t border-white/10">
+                                <span class="text-[11px] font-semibold text-slate-400">Arrow Keys or Touch Pad:</span>
+                                <div class="flex items-center gap-1.5">
+                                    <button data-dir="left" class="sim-dpad h-9 w-9 rounded-lg bg-cosmic-800 border border-white/15 text-white active:bg-pumpkin active:text-cosmic-950"><i class="fa-solid fa-arrow-left"></i></button>
+                                    <button data-dir="up" class="sim-dpad h-9 w-9 rounded-lg bg-cosmic-800 border border-white/15 text-white active:bg-pumpkin active:text-cosmic-950"><i class="fa-solid fa-arrow-up"></i></button>
+                                    <button data-dir="down" class="sim-dpad h-9 w-9 rounded-lg bg-cosmic-800 border border-white/15 text-white active:bg-pumpkin active:text-cosmic-950"><i class="fa-solid fa-arrow-down"></i></button>
+                                    <button data-dir="right" class="sim-dpad h-9 w-9 rounded-lg bg-cosmic-800 border border-white/15 text-white active:bg-pumpkin active:text-cosmic-950"><i class="fa-solid fa-arrow-right"></i></button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 2. LATEST UPDATE BANNER (HEALTH PACKS!) -->
+        <section id="updates" class="mb-16 scroll-mt-24">
+            <div class="relative overflow-hidden rounded-3xl border-2 border-emerald-400/50 bg-gradient-to-r from-emerald-950/90 via-cosmic-800/90 to-purple-950/90 p-6 sm:p-8 shadow-zombie">
+                <div class="flex flex-col md:flex-row items-start md:items-center justify-between gap-6">
+                    <div class="space-y-2 max-w-2xl">
+                        <div class="inline-flex items-center gap-2 rounded-full bg-emerald-400/20 border border-emerald-400/40 px-3.5 py-1 text-xs font-extrabold uppercase tracking-wider text-emerald-300">
+                            <i class="fa-solid fa-sparkles"></i>
+                            <span>New Game Update!</span>
+                        </div>
+                        <h2 class="font-display text-2xl sm:text-3xl font-bold text-white">
+                            Update: <span class="text-zombie">Health Packs</span> Have Arrived!
+                        </h2>
+                        <p class="text-sm sm:text-base text-slate-200 leading-relaxed">
+                            Need a boost to survive longer? Rare glowing green <strong class="text-zombie">Health Packs</strong> now spawn in space and restore <strong class="text-emerald-300">+25 Health</strong>!
+                            <span class="block mt-1 text-amber-300 font-semibold">
+                                <i class="fa-solid fa-skull-crossbones mr-1 text-purple-400"></i>
+                                Watch out for the twist: Monsters can poison Health Packs! If you touch a poisoned pack, you will <strong>lose 5 Health (-5 HP)</strong>!
+                            </span>
+                        </p>
+                    </div>
+
+                    <!-- Visual Pack Comparison Pill -->
+                    <div class="flex shrink-0 items-center gap-4 rounded-2xl border border-white/15 bg-cosmic-950/80 p-4">
+                        <div class="text-center">
+                            <div class="mx-auto flex h-12 w-12 items-center justify-center rounded-xl bg-zombie/20 border border-zombie text-zombie text-2xl font-black shadow-zombie">
+                                <i class="fa-solid fa-plus"></i>
+                            </div>
+                            <div class="mt-1.5 font-mono text-xs font-extrabold text-zombie">+25 HP</div>
+                            <div class="text-[10px] text-slate-400">Pure Pack</div>
+                        </div>
+                        <div class="h-12 w-px bg-white/15"></div>
+                        <div class="text-center">
+                            <div class="mx-auto flex h-12 w-12 items-center justify-center rounded-xl bg-purple-500/20 border border-purple-400 text-purple-400 text-2xl font-black">
+                                <i class="fa-solid fa-biohazard"></i>
+                            </div>
+                            <div class="mt-1.5 font-mono text-xs font-extrabold text-purple-400">-5 HP</div>
+                            <div class="text-[10px] text-slate-400">Poisoned!</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 3. HOW TO SURVIVE — GAME GUIDE & MECHANICS -->
+        <section id="how-to-survive" class="mb-16 scroll-mt-24">
+            <div class="mb-8 text-center">
+                <span class="inline-block rounded-full bg-pumpkin/15 border border-pumpkin/30 px-4 py-1 text-xs font-extrabold uppercase tracking-wider text-pumpkin">Player Field Guide</span>
+                <h2 class="mt-2 font-display text-3xl sm:text-4xl font-bold text-white">How to Survive the Attack</h2>
+                <p class="mx-auto mt-2 max-w-2xl text-sm sm:text-base text-slate-300">
+                    Master your controls, learn every monster's damage, and survive as many seconds as you can!
+                </p>
+            </div>
+
+            <!-- Controls & Anti-Cheat Split Bar -->
+            <div class="mb-8 grid grid-cols-1 gap-6 lg:grid-cols-12">
+                <!-- Arrow Keys Control Card -->
+                <div class="cosmic-panel lg:col-span-6 rounded-3xl p-6 flex flex-col sm:flex-row items-center justify-between gap-6">
+                    <div class="space-y-2 text-center sm:text-left">
+                        <span class="rounded-lg bg-pumpkin/20 px-2.5 py-1 text-xs font-extrabold text-pumpkin">CONTROLS</span>
+                        <h3 class="font-display text-2xl font-bold text-white">Move the Pumpkin Shield</h3>
+                        <p class="text-sm text-slate-300">
+                            Use the <strong class="text-white">Arrow Keys</strong> on your keyboard to steer the Jack-o'-lantern and smash incoming monsters before they reach your Zombie!
+                        </p>
+                    </div>
+
+                    <!-- Interactive Keycap Visual -->
+                    <div class="flex flex-col items-center gap-1.5 shrink-0">
+                        <div id="key-up" class="keycap flex h-12 w-12 items-center justify-center rounded-xl border border-slate-600 bg-slate-800 text-white font-bold">
+                            <i class="fa-solid fa-arrow-up"></i>
+                        </div>
+                        <div class="flex items-center gap-1.5">
+                            <div id="key-left" class="keycap flex h-12 w-12 items-center justify-center rounded-xl border border-slate-600 bg-slate-800 text-white font-bold">
+                                <i class="fa-solid fa-arrow-left"></i>
+                            </div>
+                            <div id="key-down" class="keycap flex h-12 w-12 items-center justify-center rounded-xl border border-slate-600 bg-slate-800 text-white font-bold">
+                                <i class="fa-solid fa-arrow-down"></i>
+                            </div>
+                            <div id="key-right" class="keycap flex h-12 w-12 items-center justify-center rounded-xl border border-slate-600 bg-slate-800 text-white font-bold">
+                                <i class="fa-solid fa-arrow-right"></i>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Anti-Cheat Warning Card -->
+                <div class="lg:col-span-6 rounded-3xl border-2 border-lava/70 bg-gradient-to-br from-red-950/90 to-cosmic-900/95 p-6 shadow-lava flex items-center gap-5">
+                    <div class="flex h-16 w-16 shrink-0 items-center justify-center rounded-2xl bg-lava/20 border-2 border-lava text-lava text-3xl">
+                        <i class="fa-solid fa-triangle-exclamation"></i>
+                    </div>
+                    <div class="space-y-1.5">
+                        <div class="inline-block rounded bg-lava px-2 py-0.5 text-[11px] font-black uppercase tracking-wider text-white">
+                            Anti-Cheat Rule
+                        </div>
+                        <h3 class="font-display text-xl sm:text-2xl font-bold text-white">Don't Block the Zombie Off!</h3>
+                        <p class="text-sm text-red-100 leading-relaxed">
+                            Trying to cheat by parking the Pumpkin directly on top of your Zombie? <strong>You will be punished!</strong> Keep moving and defend actively!
+                        </p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 6 Character & Item Cards Grid -->
+            <div class="grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-3">
+                <!-- 1. The Pumpkin -->
+                <div class="cosmic-panel rounded-3xl p-6 transition-transform hover:-translate-y-1 border-pumpkin/30">
+                    <div class="mb-4 flex items-center justify-between">
+                        <div class="flex h-14 w-14 items-center justify-center rounded-2xl bg-pumpkin/20 border border-pumpkin text-3xl">🎃</div>
+                        <span class="rounded-full bg-pumpkin/20 px-3 py-1 font-mono text-xs font-extrabold text-pumpkin">YOUR SHIELD</span>
+                    </div>
+                    <h3 class="font-display text-xl font-bold text-white">The Pumpkin</h3>
+                    <p class="mt-2 text-sm text-slate-300">
+                        Controlled with the <strong>Arrow Keys</strong>. Intercept monsters in mid-air to protect your Zombie and grab Health Packs!
+                    </p>
+                </div>
+
+                <!-- 2. The Zombie -->
+                <div class="cosmic-panel rounded-3xl p-6 transition-transform hover:-translate-y-1 border-zombie/30">
+                    <div class="mb-4 flex items-center justify-between">
+                        <div class="flex h-14 w-14 items-center justify-center rounded-2xl bg-zombie/20 border border-zombie text-3xl">🧟</div>
+                        <span class="rounded-full bg-zombie/20 px-3 py-1 font-mono text-xs font-extrabold text-zombie">PROTECT ME</span>
+                    </div>
+                    <h3 class="font-display text-xl font-bold text-white">Your Zombie</h3>
+                    <p class="mt-2 text-sm text-slate-300">
+                        Your friendly cosmic zombie! Keep his Health above zero as the monster counter climbs higher and higher.
+                    </p>
+                </div>
+
+                <!-- 3. Lava Golem -->
+                <div class="cosmic-panel rounded-3xl p-6 transition-transform hover:-translate-y-1 border-orange-500/30">
+                    <div class="mb-4 flex items-center justify-between">
+                        <div class="flex h-14 w-14 items-center justify-center rounded-2xl bg-orange-500/20 border border-orange-500 text-3xl">🪨🔥</div>
+                        <span class="rounded-full bg-orange-500/20 px-3 py-1 font-mono text-xs font-extrabold text-orange-400">-15 DAMAGE</span>
+                    </div>
+                    <h3 class="font-display text-xl font-bold text-white">Lava Golem</h3>
+                    <p class="mt-2 text-sm text-slate-300">
+                        Heavy molten rock monster that marches toward your Zombie. Deals <strong class="text-orange-400">15 Damage</strong> if it gets past your pumpkin!
+                    </p>
+                </div>
+
+                <!-- 4. Fire Monster -->
+                <div class="cosmic-panel rounded-3xl p-6 transition-transform hover:-translate-y-1 border-lava/40">
+                    <div class="mb-4 flex items-center justify-between">
+                        <div class="flex h-14 w-14 items-center justify-center rounded-2xl bg-lava/20 border border-lava text-3xl">👹🔥</div>
+                        <span class="rounded-full bg-lava/20 px-3 py-1 font-mono text-xs font-extrabold text-lava">-30 DAMAGE</span>
+                    </div>
+                    <h3 class="font-display text-xl font-bold text-white">Fire Monster</h3>
+                    <p class="mt-2 text-sm text-slate-300">
+                        High-danger blazing enemy! Deals a massive <strong class="text-lava">30 Damage</strong>—make blocking this monster your #1 priority!
+                    </p>
+                </div>
+
+                <!-- 5. Health Pack -->
+                <div class="cosmic-panel rounded-3xl p-6 transition-transform hover:-translate-y-1 border-emerald-400/30">
+                    <div class="mb-4 flex items-center justify-between">
+                        <div class="flex h-14 w-14 items-center justify-center rounded-2xl bg-zombie/20 border border-zombie text-zombie text-2xl font-black">
+                            <i class="fa-solid fa-plus"></i>
+                        </div>
+                        <span class="rounded-full bg-zombie/20 px-3 py-1 font-mono text-xs font-extrabold text-zombie">+25 HEALTH</span>
+                    </div>
+                    <h3 class="font-display text-xl font-bold text-white">Rare Health Pack</h3>
+                    <p class="mt-2 text-sm text-slate-300">
+                        Quite rare, so grab it fast! Restores <strong class="text-zombie">+25 Health</strong> to help you survive longer runs.
+                    </p>
+                </div>
+
+                <!-- 6. Poisoned Health Pack -->
+                <div class="cosmic-panel rounded-3xl p-6 transition-transform hover:-translate-y-1 border-purple-500/30">
+                    <div class="mb-4 flex items-center justify-between">
+                        <div class="flex h-14 w-14 items-center justify-center rounded-2xl bg-purple-500/20 border border-purple-400 text-purple-300 text-2xl">
+                            <i class="fa-solid fa-skull-crossbones"></i>
+                        </div>
+                        <span class="rounded-full bg-purple-500/20 px-3 py-1 font-mono text-xs font-extrabold text-purple-300">-5 HEALTH</span>
+                    </div>
+                    <h3 class="font-display text-xl font-bold text-white">Poisoned Pack</h3>
+                    <p class="mt-2 text-sm text-slate-300">
+                        Monsters can contaminate Health Packs! Touching a poisoned pack makes you <strong class="text-purple-300">lose 5 Health</strong>.
+                    </p>
+                </div>
+            </div>
+        </section>
+
+        <!-- 4. ABOUT THE CREATOR ("MEET BLAKE") -->
+        <section id="meet-blake" class="scroll-mt-24">
+            <div class="rounded-3xl border-2 border-amber-400/40 bg-gradient-to-br from-cosmic-800/95 via-cosmic-900/95 to-indigo-950/95 p-6 sm:p-10 shadow-card">
+                <div class="grid grid-cols-1 items-center gap-8 lg:grid-cols-12">
+                    <!-- Creator Avatar & Badges -->
+                    <div class="lg:col-span-4 flex flex-col items-center text-center">
+                        <div class="relative">
+                            <div class="flex h-28 w-28 items-center justify-center rounded-3xl bg-gradient-to-br from-pumpkin via-amber-500 to-yellow-400 text-5xl shadow-pumpkin border-2 border-white/30 animate-pumpkin">
+                                🧑‍💻
+                            </div>
+                            <span class="absolute -bottom-2 -right-2 rounded-xl bg-zombie px-3 py-1 font-mono text-xs font-black text-cosmic-950 shadow-lg">
+                                AGE 11
+                            </span>
+                        </div>
+
+                        <h3 class="mt-4 font-display text-2xl font-bold text-white">Blake</h3>
+                        <p class="text-xs font-bold uppercase tracking-widest text-amber-400">Game Dev • Gamer • 3D Printer</p>
+
+                        <!-- Skill Tags -->
+                        <div class="mt-4 flex flex-wrap justify-center gap-2">
+                            <span class="rounded-lg bg-white/10 px-2.5 py-1 text-xs font-bold text-slate-200"><i class="fa-solid fa-code text-pumpkin mr-1"></i>Logiscool</span>
+                            <span class="rounded-lg bg-white/10 px-2.5 py-1 text-xs font-bold text-slate-200"><i class="fa-solid fa-gamepad text-zombie mr-1"></i>Gaming</span>
+                            <span class="rounded-lg bg-white/10 px-2.5 py-1 text-xs font-bold text-slate-200"><i class="fa-solid fa-cube text-cyan-400 mr-1"></i>3D Printing</span>
+                        </div>
+                    </div>
+
+                    <!-- Bio & YouTube Channel Card -->
+                    <div class="lg:col-span-8 space-y-5 text-center lg:text-left">
+                        <div class="inline-flex items-center gap-2 rounded-full bg-white/10 px-3.5 py-1 text-xs font-extrabold uppercase tracking-wider text-amber-300">
+                            <i class="fa-solid fa-star"></i>
+                            <span>About the Developer</span>
+                        </div>
+
+                        <h2 class="font-display text-3xl sm:text-4xl font-bold text-white">
+                            Hi, I'm <span class="text-pumpkin">Blake</span>!
+                        </h2>
+
+                        <p class="text-base leading-relaxed text-slate-200">
+                            I'm an <strong>11-year-old</strong> who loves to <strong>code</strong>, <strong>game</strong>, and post <strong>3D printing videos</strong> on my YouTube channel! I built <em>Monster Attack</em> in <strong>Logiscool (Scoolcode)</strong>—complete with custom monster damage, rare health packs, monster poisoning mechanics, and an anti-cheat system so players have to defend the zombie fair and square!
+                        </p>
+
+                        <!-- YouTube Channel & Play Game Action Row -->
+                        <div class="flex flex-col sm:flex-row items-center justify-center lg:justify-start gap-4 pt-2">
+                            <a href="https://www.youtube.com/results?search_query=KinderWorld01+Prints"
+                               target="_blank" rel="noopener noreferrer"
+                               class="w-full sm:w-auto inline-flex items-center justify-center gap-3 rounded-2xl bg-red-600 px-6 py-3.5 text-sm font-extrabold text-white shadow-lg transition-all hover:-translate-y-0.5 hover:bg-red-500">
+                                <i class="fa-brands fa-youtube text-xl"></i>
+                                <div class="text-left">
+                                    <div class="text-[10px] uppercase tracking-wider text-red-100">Watch My 3D Prints</div>
+                                    <div class="text-sm font-black">KinderWorld01 Prints</div>
+                                </div>
+                                <i class="fa-solid fa-arrow-up-right-from-square text-xs opacity-80 ml-1"></i>
+                            </a>
+
+                            <a href="https://scoolcode.com/ide/6b06f8cfe8d15b5f12eaeddb?origin=https%3A%2F%2Fmy.logiscool.com%2Fapp%2Fproject%2F6b06f8cfe8d15b5f12eaeddb"
+                               target="_blank" rel="noopener noreferrer"
+                               class="w-full sm:w-auto inline-flex items-center justify-center gap-2.5 rounded-2xl border-2 border-pumpkin bg-pumpkin/15 px-6 py-3.5 text-sm font-extrabold text-pumpkin transition-all hover:bg-pumpkin hover:text-cosmic-950">
+                                <i class="fa-solid fa-rocket"></i>
+                                <span>Launch Full Game in Scoolcode</span>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Footer -->
+    <footer class="relative z-10 border-t border-white/10 bg-cosmic-950/90 py-8 text-center text-xs text-slate-400">
+        <div class="mx-auto max-w-6xl px-4 flex flex-col sm:flex-row items-center justify-between gap-4">
+            <div class="font-bold text-slate-300">
+                🎃 <span class="text-white">MONSTER ATTACK</span> — Coded by <span class="text-pumpkin">Blake</span> at Logiscool
+            </div>
+            <div class="flex items-center gap-5">
+                <a href="https://scoolcode.com/ide/6b06f8cfe8d15b5f12eaeddb?origin=https%3A%2F%2Fmy.logiscool.com%2Fapp%2Fproject%2F6b06f8cfe8d15b5f12eaeddb" target="_blank" rel="noopener noreferrer" class="hover:text-pumpkin transition-colors">Play on Scoolcode</a>
+                <a href="https://www.youtube.com/results?search_query=KinderWorld01+Prints" target="_blank" rel="noopener noreferrer" class="hover:text-red-400 transition-colors">KinderWorld01 Prints (YouTube)</a>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Interactive JavaScript: Cosmic Starfield, Keycap Visualizer, and Playable Monster Attack Mini-Sim -->
+    <script>
+        /* =========================================================
+           1. COSMIC NIGHT-SKY STARFIELD BACKGROUND
+           ========================================================= */
+        (function initStarfield() {
+            const canvas = document.getElementById('starfield');
+            const ctx = canvas.getContext('2d');
+            let stars = [];
+
+            function resize() {
+                canvas.width = window.innerWidth;
+                canvas.height = window.innerHeight;
+                stars = [];
+                const count = Math.floor((canvas.width * canvas.height) / 11000);
+                for (let i = 0; i < count; i++) {
+                    stars.push({
+                        x: Math.random() * canvas.width,
+                        y: Math.random() * canvas.height,
+                        size: Math.random() * 2 + 0.8,
+                        isCross: Math.random() > 0.72,
+                        phase: Math.random() * Math.PI * 2,
+                        speed: 0.015 + Math.random() * 0.025
+                    });
+                }
+            }
+
+            function draw() {
+                ctx.clearRect(0, 0, canvas.width, canvas.height);
+                for (const s of stars) {
+                    s.phase += s.speed;
+                    const alpha = 0.25 + (Math.sin(s.phase) + 1) * 0.35;
+                    ctx.fillStyle = `rgba(251, 191, 36, ${alpha})`;
+                    ctx.strokeStyle = `rgba(251, 191, 36, ${alpha})`;
+
+                    if (s.isCross) {
+                        const r = s.size * 2.4;
+                        ctx.lineWidth = 1.2;
+                        ctx.beginPath();
+                        ctx.moveTo(s.x - r, s.y);
+                        ctx.lineTo(s.x + r, s.y);
+                        ctx.moveTo(s.x, s.y - r);
+                        ctx.lineTo(s.x, s.y + r);
+                        ctx.stroke();
+                    } else {
+                        ctx.beginPath();
+                        ctx.arc(s.x, s.y, s.size, 0, Math.PI * 2);
+                        ctx.fill();
+                    }
+                }
+                requestAnimationFrame(draw);
+            }
+
+            window.addEventListener('resize', resize);
+            resize();
+            draw();
+        })();
+
+        /* =========================================================
+           2. PLAYABLE MINI-GAME OF "MONSTER ATTACK"
+           - Custom vector sprites matching Blake's Scoolcode visuals
+           - Pumpkin (Arrow Keys) protects Zombie on the left
+           - Lava Golem (-15 HP) & Fire Monster (-30 HP)
+           - Rare Health Pack (+25 HP) & Monster Poisoning (-5 HP)
+           - Anti-Cheat camping penalty if Pumpkin blocks Zombie!
+           ========================================================= */
+        const simCanvas = document.getElementById('miniGameCanvas');
+        const simCtx = simCanvas.getContext('2d');
+
+        let simRunning = false;
+        let simAudioEnabled = true;
+        let synth = null;
+
+        let health = 100;
+        let monstersBlocked = 0;
+        let startTime = 0;
+        let elapsedSeconds = 0;
+        let campTimer = 0;
+        let anticheatCooldown = 0;
+
+        const keys = { ArrowUp: false, ArrowDown: false, ArrowLeft: false, ArrowRight: false };
+
+        const zombie = { x: 48, y: 165, radius: 24 };
+        const pumpkin = { x: 160, y: 165, radius: 26, speed: 5.4 };
+        let enemies = [];
+        let packs = [];
+        let floatingTexts = [];
+        let spawnTimer = 0;
+        let packTimer = 0;
+
+        function playTone(freq, duration = 0.12, type = 'triangle') {
+            if (!simAudioEnabled) return;
+            try {
+                if (!synth) {
+                    synth = new Tone.Synth().toDestination();
+                    synth.volume.value = -10;
+                }
+                if (Tone.context.state !== 'running') Tone.start();
+                synth.triggerAttackRelease(freq, duration);
+            } catch (e) { /* Ignore audio block before user gesture */ }
+        }
+
+        function toggleSimAudio() {
+            simAudioEnabled = !simAudioEnabled;
+            const icon = document.getElementById('sim-audio-icon');
+            icon.className = simAudioEnabled ? 'fa-solid fa-volume-high text-zombie' : 'fa-solid fa-volume-xmark text-slate-500';
+        }
+
+        function resizeSimCanvas() {
+            const box = document.getElementById('sim-canvas-box');
+            if (!box) return;
+            simCanvas.width = box.clientWidth;
+            simCanvas.height = box.clientHeight;
+            zombie.y = simCanvas.height / 2;
+            if (!simRunning) {
+                renderBackdropPreview();
+            }
+        }
+
+        window.addEventListener('resize', resizeSimCanvas);
+        window.addEventListener('load', () => {
+            resizeSimCanvas();
+            renderBackdropPreview();
+        });
+
+        // Keyboard Listeners + Keycap Visual Sync
+        const keyMap = {
+            ArrowUp: 'key-up', w: 'key-up', W: 'key-up',
+            ArrowDown: 'key-down', s: 'key-down', S: 'key-down',
+            ArrowLeft: 'key-left', a: 'key-left', A: 'key-left',
+            ArrowRight: 'key-right', d: 'key-right', D: 'key-right'
+        };
+
+        window.addEventListener('keydown', (e) => {
+            if (e.key in keys) {
+                keys[e.key] = true;
+                const el = document.getElementById(keyMap[e.key]);
+                if (el) el.classList.add('active-key');
+                if (simRunning && e.key.startsWith('Arrow')) e.preventDefault();
+            }
+        });
+
+        window.addEventListener('keyup', (e) => {
+            if (e.key in keys) {
+                keys[e.key] = false;
+                const el = document.getElementById(keyMap[e.key]);
+                if (el) el.classList.remove('active-key');
+            }
+        });
+
+        // Mobile Touch D-Pad Controls
+        document.querySelectorAll('.sim-dpad').forEach(btn => {
+            const dir = btn.getAttribute('data-dir');
+            const keyName = 'Arrow' + dir.charAt(0).toUpperCase() + dir.slice(1);
+            btn.addEventListener('pointerdown', (e) => {
+                e.preventDefault();
+                keys[keyName] = true;
+            });
+            btn.addEventListener('pointerup', () => keys[keyName] = false);
+            btn.addEventListener('pointerleave', () => keys[keyName] = false);
+        });
+
+        function addFloatingText(x, y, text, color) {
+            floatingTexts.push({ x, y, text, color, life: 50 });
+        }
+
+        function startMiniGame() {
+            resizeSimCanvas();
+            health = 100;
+            monstersBlocked = 0;
+            startTime = Date.now();
+            elapsedSeconds = 0;
+            campTimer = 0;
+            anticheatCooldown = 0;
+            enemies = [];
+            packs = [];
+            floatingTexts = [];
+            spawnTimer = 0;
+            packTimer = 0;
+
+            zombie.x = 48;
+            zombie.y = simCanvas.height / 2;
+            pumpkin.x = 165;
+            pumpkin.y = simCanvas.height / 2;
+
+            document.getElementById('sim-overlay').classList.add('hidden');
+            document.getElementById('anticheat-banner').classList.add('hidden');
+            simRunning = true;
+            playTone('C5', 0.15);
+            requestAnimationFrame(simLoop);
+        }
+
+        function endMiniGame() {
+            simRunning = false;
+            playTone('A2', 0.35, 'sawtooth');
+            document.getElementById('sim-overlay-title').textContent = 'Zombie Defeated!';
+            document.getElementById('sim-overlay-desc').innerHTML =
+                `You survived <strong class="text-cyan-400">${elapsedSeconds} seconds</strong> and blocked <strong class="text-amber-400">${monstersBlocked} monsters</strong>! Ready for another round or the full Scoolcode game?`;
+            document.getElementById('sim-start-text').textContent = 'Play Again';
+            document.getElementById('sim-overlay').classList.remove('hidden');
+        }
+
+        function spawnEnemy() {
+            const isFireMonster = Math.random() > 0.62;
+            enemies.push({
+                x: simCanvas.width + 28,
+                y: 45 + Math.random() * (simCanvas.height - 90),
+                radius: isFireMonster ? 23 : 21,
+                speed: isFireMonster ? (2.7 + Math.random() * 1.2) : (2.1 + Math.random() * 1.0),
+                type: isFireMonster ? 'fire' : 'golem',
+                damage: isFireMonster ? 30 : 15,
+                wobble: Math.random() * Math.PI * 2
+            });
+        }
+
+        function spawnHealthPack() {
+            // Starts pure (+25 HP), can be poisoned (-5 HP) if a monster touches it or spawns contaminated
+            const alreadyPoisoned = Math.random() > 0.72;
+            packs.push({
+                x: 130 + Math.random() * (simCanvas.width - 180),
+                y: 45 + Math.random() * (simCanvas.height - 90),
+                radius: 17,
+                poisoned: alreadyPoisoned,
+                life: 520
+            });
+        }
+
+        /* =========================================================
+           CUSTOM VECTOR SPRITE RENDERERS (MATCHING BLAKE'S ART)
+           ========================================================= */
+        function drawCosmicSpace(ctx, w, h, tick) {
+            const grad = ctx.createRadialGradient(w * 0.5, h * 0.5, 20, w * 0.5, h * 0.5, w * 0.75);
+            grad.addColorStop(0, '#180d3d');
+            grad.addColorStop(0.6, '#0d0724');
+            grad.addColorStop(1, '#060312');
+            ctx.fillStyle = grad;
+            ctx.fillRect(0, 0, w, h);
+
+            // Gold stars & 4-point sparkles like the Scoolcode background
+            for (let i = 0; i < 34; i++) {
+                const sx = (i * 113 + tick * 0.25) % w;
+                const sy = (i * 67 + Math.sin(i) * 20) % h;
+                const pulse = 0.4 + 0.5 * Math.sin(tick * 0.05 + i);
+                ctx.fillStyle = `rgba(217, 155, 56, ${pulse})`;
+                ctx.strokeStyle = `rgba(217, 155, 56, ${pulse})`;
+
+                if (i % 4 === 0) {
+                    ctx.lineWidth = 1.2;
+                    ctx.beginPath();
+                    ctx.moveTo(sx - 5, sy);
+                    ctx.lineTo(sx + 5, sy);
+                    ctx.moveTo(sx, sy - 5);
+                    ctx.lineTo(sx, sy + 5);
+                    ctx.stroke();
+                } else {
+                    ctx.beginPath();
+                    ctx.arc(sx, sy, (i % 3) + 1.2, 0, Math.PI * 2);
+                    ctx.fill();
+                }
+            }
+        }
+
+        function drawZombieSprite(ctx, x, y) {
+            ctx.save();
+            ctx.translate(x, y);
+
+            // Subtle green aura
+            ctx.beginPath();
+            ctx.arc(0, 0, 30, 0, Math.PI * 2);
+            ctx.fillStyle = 'rgba(92, 230, 25, 0.14)';
+            ctx.fill();
+
+            // Tattered white shirt & blue shorts
+            ctx.fillStyle = '#cbd5e1';
+            ctx.fillRect(-10, 8, 20, 16);
+            ctx.fillStyle = '#7dd3fc';
+            ctx.fillRect(-9, 24, 18, 8);
+
+            // Zombie legs & arms
+            ctx.strokeStyle = '#8fa354';
+            ctx.lineWidth = 4;
+            ctx.beginPath();
+            ctx.moveTo(-5, 32); ctx.lineTo(-6, 40);
+            ctx.moveTo(5, 32); ctx.lineTo(6, 40);
+            ctx.moveTo(-10, 11); ctx.lineTo(-15, 22);
+            ctx.moveTo(10, 11); ctx.lineTo(15, 22);
+            ctx.stroke();
+
+            // Olive-green cartoon head
+            ctx.fillStyle = '#9db35b';
+            ctx.strokeStyle = '#3f4d1c';
+            ctx.lineWidth = 2;
+            ctx.beginPath();
+            ctx.ellipse(0, -6, 17, 15, 0, 0, Math.PI * 2);
+            ctx.fill();
+            ctx.stroke();
+
+            // Big yellow cartoon eyes
+            ctx.fillStyle = '#fef08a';
+            ctx.beginPath();
+            ctx.arc(-6, -8, 5.5, 0, Math.PI * 2);
+            ctx.arc(6, -7, 4.8, 0, Math.PI * 2);
+            ctx.fill();
+            ctx.fillStyle = '#1e293b';
+            ctx.beginPath();
+            ctx.arc(-6, -8, 1.8, 0, Math.PI * 2);
+            ctx.arc(6, -7, 1.6, 0, Math.PI * 2);
+            ctx.fill();
+
+            // Goofy teeth
+            ctx.fillStyle = '#fef9c3';
+            ctx.fillRect(-4, 2, 3, 4);
+            ctx.fillRect(1, 2, 3, 3);
+            ctx.restore();
+        }
+
+        function drawPumpkinSprite(ctx, x, y) {
+            ctx.save();
+            ctx.translate(x, y);
+
+            // Warm orange shield glow
+            ctx.beginPath();
+            ctx.arc(0, 0, 34, 0, Math.PI * 2);
+            ctx.fillStyle = 'rgba(255, 123, 0, 0.22)';
+            ctx.fill();
+
+            // Green stem
+            ctx.fillStyle = '#3f6212';
+            ctx.strokeStyle = '#1a2e05';
+            ctx.lineWidth = 2;
+            ctx.beginPath();
+            ctx.roundRect(-4, -27, 8, 9, 3);
+            ctx.fill();
+            ctx.stroke();
+
+            // Pumpkin lobes
+            ctx.fillStyle = '#ff6b00';
+            ctx.strokeStyle = '#1c0a00';
+            ctx.lineWidth = 2.5;
+            ctx.beginPath();
+            ctx.ellipse(-14, 0, 14, 19, 0, 0, Math.PI * 2);
+            ctx.fill();
+            ctx.stroke();
+
+            ctx.beginPath();
+            ctx.ellipse(14, 0, 14, 19, 0, 0, Math.PI * 2);
+            ctx.fill();
+            ctx.stroke();
+
+            ctx.fillStyle = '#ff7b00';
+            ctx.beginPath();
+            ctx.ellipse(0, 0, 15, 21, 0, 0, Math.PI * 2);
+            ctx.fill();
+            ctx.stroke();
+
+            // Glowing yellow eyes & zig-zag grin
+            ctx.fillStyle = '#facc15';
+            ctx.beginPath();
+            ctx.moveTo(-15, -6); ctx.lineTo(-5, -3); ctx.lineTo(-11, 2); ctx.closePath();
+            ctx.moveTo(15, -6); ctx.lineTo(5, -3); ctx.lineTo(11, 2); ctx.closePath();
+            ctx.fill();
+
+            ctx.strokeStyle = '#facc15';
+            ctx.lineWidth = 2.8;
+            ctx.beginPath();
+            ctx.moveTo(-16, 6);
+            ctx.lineTo(-10, 12);
+            ctx.lineTo(-4, 7);
+            ctx.lineTo(0, 12);
+            ctx.lineTo(4, 7);
+            ctx.lineTo(10, 12);
+            ctx.lineTo(16, 6);
+            ctx.stroke();
+            ctx.restore();
+        }
+
+        function drawMonsterSprite(ctx, e) {
+            ctx.save();
+            ctx.translate(e.x, e.y);
+
+            if (e.type === 'fire') {
+                // Fire Monster (-30 Damage): Blazing crimson/orange body with fiery aura
+                ctx.beginPath();
+                ctx.arc(0, 0, e.radius + 7, 0, Math.PI * 2);
+                ctx.fillStyle = 'rgba(255, 59, 31, 0.28)';
+                ctx.fill();
+
+                ctx.fillStyle = '#dc2626';
+                ctx.strokeStyle = '#fef08a';
+                ctx.lineWidth = 2;
+                ctx.beginPath();
+                ctx.arc(0, 0, e.radius, 0, Math.PI * 2);
+                ctx.fill();
+                ctx.stroke();
+
+                // Horns & glowing eyes
+                ctx.fillStyle = '#facc15';
+                ctx.beginPath();
+                ctx.arc(-7, -5, 4.5, 0, Math.PI * 2);
+                ctx.arc(7, -5, 4.5, 0, Math.PI * 2);
+                ctx.fill();
+
+                // Jagged mouth
+                ctx.fillStyle = '#450a0a';
+                ctx.fillRect(-10, 5, 20, 7);
+            } else {
+                // Lava Golem (-15 Damage): Teal/molten cosmic creature inspired by Blake's sprite
+                ctx.beginPath();
+                ctx.arc(0, 0, e.radius + 6, 0, Math.PI * 2);
+                ctx.fillStyle = 'rgba(45, 212, 191, 0.22)';
+                ctx.fill();
+
+                ctx.fillStyle = '#2a7b88';
+                ctx.strokeStyle = '#0f292e';
+                ctx.lineWidth = 2;
+                ctx.beginPath();
+                ctx.arc(0, 0, e.radius, 0, Math.PI * 2);
+                ctx.fill();
+                ctx.stroke();
+
+                // Big cartoon eyes & sharp-toothed grin
+                ctx.fillStyle = '#ffffff';
+                ctx.beginPath();
+                ctx.arc(-7, -5, 5.5, 0, Math.PI * 2);
+                ctx.arc(7, -4, 5.5, 0, Math.PI * 2);
+                ctx.fill();
+                ctx.fillStyle = '#09061a';
+                ctx.beginPath();
+                ctx.arc(-7, -5, 2.8, 0, Math.PI * 2);
+                ctx.arc(7, -4, 2.8, 0, Math.PI * 2);
+                ctx.fill();
+
+                ctx.fillStyle = '#991b1b';
+                ctx.beginPath();
+                ctx.arc(0, 8, 7, 0, Math.PI);
+                ctx.fill();
+            }
+            ctx.restore();
+        }
+
+        function drawHealthPackSprite(ctx, p) {
+            ctx.save();
+            ctx.translate(p.x, p.y);
+            ctx.beginPath();
+            ctx.arc(0, 0, p.radius + 5, 0, Math.PI * 2);
+            ctx.fillStyle = p.poisoned ? 'rgba(168, 85, 247, 0.28)' : 'rgba(92, 230, 25, 0.28)';
+            ctx.fill();
+
+            // Bold green (or poisoned purple) plus cross matching Blake's screenshot
+            ctx.fillStyle = p.poisoned ? '#a855f7' : '#5ce619';
+            ctx.strokeStyle = '#052e16';
+            ctx.lineWidth = 1.5;
+            ctx.fillRect(-13, -5, 26, 10);
+            ctx.fillRect(-5, -13, 10, 26);
+            ctx.restore();
+        }
+
+        function renderBackdropPreview() {
+            if (simRunning) return;
+            drawCosmicSpace(simCtx, simCanvas.width, simCanvas.height, 0);
+            drawZombieSprite(simCtx, 48, simCanvas.height / 2);
+            drawPumpkinSprite(simCtx, 165, simCanvas.height / 2);
+            drawHealthPackSprite(simCtx, simCanvas.width - 55, simCanvas.height / 2);
+        }
+
+        function simLoop() {
+            if (!simRunning) return;
+
+            // Update Time & HUD
+            elapsedSeconds = Math.floor((Date.now() - startTime) / 1000);
+            document.getElementById('sim-monsters').textContent = monstersBlocked;
+            document.getElementById('sim-health').textContent = Math.max(0, health);
+            document.getElementById('sim-time').textContent = elapsedSeconds;
+
+            // Move Pumpkin with Arrow Keys
+            if (keys.ArrowUp) pumpkin.y -= pumpkin.speed;
+            if (keys.ArrowDown) pumpkin.y += pumpkin.speed;
+            if (keys.ArrowLeft) pumpkin.x -= pumpkin.speed;
+            if (keys.ArrowRight) pumpkin.x += pumpkin.speed;
+
+            // Clamp inside canvas
+            pumpkin.x = Math.max(pumpkin.radius, Math.min(simCanvas.width - pumpkin.radius, pumpkin.x));
+            pumpkin.y = Math.max(pumpkin.radius, Math.min(simCanvas.height - pumpkin.radius, pumpkin.y));
+
+            // Gentle Zombie patrol up/down
+            zombie.y = (simCanvas.height / 2) + Math.sin(Date.now() / 650) * (simCanvas.height * 0.26);
+
+            // Anti-Cheat Check: Is Pumpkin camping directly on top of the Zombie?
+            const distToZombie = Math.hypot(pumpkin.x - zombie.x, pumpkin.y - zombie.y);
+            if (distToZombie < pumpkin.radius + zombie.radius + 8) {
+                campTimer++;
+                if (campTimer > 60 && anticheatCooldown <= 0) {
+                    health -= 10;
+                    anticheatCooldown = 90;
+                    playTone('F2', 0.25);
+                    addFloatingText(pumpkin.x, pumpkin.y - 28, 'ANTI-CHEAT -10 HP!', '#ff3b1f');
+                    document.getElementById('anticheat-banner').classList.remove('hidden');
+                }
+            } else {
+                campTimer = Math.max(0, campTimer - 2);
+                if (anticheatCooldown <= 0) {
+                    document.getElementById('anticheat-banner').classList.add('hidden');
+                }
+            }
+            if (anticheatCooldown > 0) anticheatCooldown--;
+
+            // Spawners
+            spawnTimer++;
+            const spawnRate = Math.max(42, 95 - elapsedSeconds);
+            if (spawnTimer >= spawnRate) {
+                spawnEnemy();
+                spawnTimer = 0;
+            }
+
+            packTimer++;
+            if (packTimer >= 250) {
+                spawnHealthPack();
+                packTimer = 0;
+            }
+
+            // Update Enemies
+            for (let i = enemies.length - 1; i >= 0; i--) {
+                const e = enemies[i];
+                const angle = Math.atan2(zombie.y - e.y, zombie.x - e.x);
+                e.x += Math.cos(angle) * e.speed;
+                e.y += Math.sin(angle) * e.speed;
+
+                // Monsters can poison a Health Pack if they touch it!
+                for (const p of packs) {
+                    if (!p.poisoned && Math.hypot(e.x - p.x, e.y - p.y) < e.radius + p.radius) {
+                        p.poisoned = true;
+                        addFloatingText(p.x, p.y - 16, 'PACK POISONED!', '#c084fc');
+                    }
+                }
+
+                // Check if Pumpkin blocks Monster
+                if (Math.hypot(pumpkin.x - e.x, pumpkin.y - e.y) < pumpkin.radius + e.radius) {
+                    monstersBlocked++;
+                    playTone('E5', 0.09);
+                    addFloatingText(e.x, e.y - 15, 'BLOCKED!', '#ff9e2c');
+                    enemies.splice(i, 1);
+                    continue;
+                }
+
+                // Check if Monster hits Zombie
+                if (Math.hypot(zombie.x - e.x, zombie.y - e.y) < zombie.radius + e.radius) {
+                    health -= e.damage;
+                    playTone('C3', 0.18);
+                    addFloatingText(zombie.x + 20, zombie.y - 20, `-${e.damage} HP`, '#ff3b1f');
+                    enemies.splice(i, 1);
+                    continue;
+                }
+            }
+
+            // Update Health Packs
+            for (let i = packs.length - 1; i >= 0; i--) {
+                const p = packs[i];
+                p.life--;
+                if (p.life <= 0) {
+                    packs.splice(i, 1);
+                    continue;
+                }
+
+                // Pumpkin collects Health Pack
+                if (Math.hypot(pumpkin.x - p.x, pumpkin.y - p.y) < pumpkin.radius + p.radius) {
+                    if (p.poisoned) {
+                        health -= 5;
+                        playTone('D3', 0.16);
+                        addFloatingText(p.x, p.y - 15, 'POISONED! -5 HP', '#c084fc');
+                    } else {
+                        health = Math.min(100, health + 25);
+                        playTone('G5', 0.15);
+                        addFloatingText(p.x, p.y - 15, '+25 HEALTH!', '#5ce619');
+                    }
+                    packs.splice(i, 1);
+                }
+            }
+
+            if (health <= 0) {
+                document.getElementById('sim-health').textContent = '0';
+                endMiniGame();
+                return;
+            }
+
+            // Render Frame
+            drawCosmicSpace(simCtx, simCanvas.width, simCanvas.height, Date.now() * 0.04);
+
+            for (const p of packs) drawHealthPackSprite(simCtx, p);
+            drawZombieSprite(simCtx, zombie.x, zombie.y);
+            drawPumpkinSprite(simCtx, pumpkin.x, pumpkin.y);
+            for (const e of enemies) drawMonsterSprite(simCtx, e);
+
+            // Draw Floating Damage/Heal Popups
+            simCtx.textAlign = 'center';
+            for (let i = floatingTexts.length - 1; i >= 0; i--) {
+                const ft = floatingTexts[i];
+                ft.y -= 0.9;
+                ft.life--;
+                simCtx.font = 'bold 13px "JetBrains Mono", monospace';
+                simCtx.fillStyle = ft.color;
+                simCtx.fillText(ft.text, ft.x, ft.y);
+                if (ft.life <= 0) floatingTexts.splice(i, 1);
+            }
+
+            requestAnimationFrame(simLoop);
+        }
+    </script>
+</body>
+</html>
